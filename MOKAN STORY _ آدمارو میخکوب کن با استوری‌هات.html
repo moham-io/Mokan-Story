@@ -1,0 +1,4466 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl"><head>
+
+
+
+
+
+
+
+
+
+
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#040706">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MOKAN STORY">
+<title>MOKAN STORY | آدمارو میخکوب کن با استوری‌هات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&amp;family=Orbitron:wght@600;700;800;900&amp;family=Rubik:wght@400;600;800&amp;family=Vazirmatn:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+  @font-face {
+    font-family: 'Modam ExtraBold';
+    src: url('../Dental02/fonts/Modam-ExtraBold.ttf') format('truetype');
+    font-weight: 800;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Modam Medium';
+    src: url('../Dental02/fonts/Modam-Medium.ttf') format('truetype');
+    font-weight: 500;
+    font-display: swap;
+  }
+
+  :root {
+    --bg: #040706;
+    --bg-elevated: #0a100e;
+    --surface: rgba(12, 19, 16, 0.88);
+    --surface-2: rgba(18, 28, 23, 0.92);
+    --border: rgba(255, 255, 255, 0.08);
+    --border-accent: rgba(0, 245, 155, 0.30);
+    --text: #f0f7f4;
+    --text-2: #a9c0b5;
+    --muted: #6e867a;
+    --accent: #10b981;
+    --accent2: #00f59b;
+    --accent-soft: rgba(0, 245, 155, 0.11);
+    --danger: #f43f5e;
+    --danger-soft: rgba(244, 63, 94, 0.12);
+    --radius-md: 12px;
+    --ui-font: 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+    --display-font: 'Modam ExtraBold', 'Vazirmatn', system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: var(--ui-font);
+    font-weight: 400;
+    background: var(--bg);
+    color: var(--text);
+    overflow: hidden;
+    position: relative;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .ambient-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      radial-gradient(720px circle at 18% 30%, rgba(0, 245, 155, 0.12), transparent 60%),
+      radial-gradient(640px circle at 82% 72%, rgba(16, 185, 129, 0.12), transparent 60%),
+      linear-gradient(145deg, #030605 0%, #07120d 50%, #030605 100%);
+  }
+
+  svg.icon {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* ================= 3D MINIMAL HOOK HERO ================= */
+  .hero {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: opacity .65s cubic-bezier(0.16, 1, 0.3, 1), transform .75s cubic-bezier(0.16, 1, 0.3, 1), filter .6s ease;
+  }
+  .hero.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(1.16);
+    filter: blur(14px);
+  }
+  #heroThreeCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .hero-vignette {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: radial-gradient(circle at 50% 50%, transparent 25%, rgba(3, 6, 5, 0.72) 100%);
+  }
+
+  .hero-nav {
+    position: relative;
+    z-index: 4;
+    max-width: 1120px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 22px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .hero-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    font-weight: 700;
+    font-size: 13.5px;
+    letter-spacing: 0.02em;
+  }
+  .hero-logo .brand-badge {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    font-size: 19px;
+  }
+  .brand-badge {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+    display: grid;
+    place-items: center;
+    color: #02140a;
+    font-weight: 900;
+    font-size: 15px;
+    box-shadow: 0 0 24px rgba(0, 245, 155, 0.38), inset 0 1px 1px rgba(255,255,255,0.55);
+  }
+
+  .hero-main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 28px 36px;
+    position: relative;
+    z-index: 4;
+  }
+  .hero-inner {
+    max-width: 1160px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    align-items: center;
+    gap: 36px;
+  }
+  .hero-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    animation: heroIn .85s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  @keyframes heroIn {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-title {
+    font-family: 'Modam ExtraBold', 'Vazirmatn', system-ui, sans-serif;
+    font-size: clamp(42px, 4.8vw, 66px);
+    font-weight: 900;
+    line-height: 1.18;
+    letter-spacing: -0.025em;
+    color: #ffffff;
+    white-space: nowrap;
+    text-shadow: 0 12px 38px rgba(0, 0, 0, 0.72);
+  }
+  .hero-title span {
+    display: inline-block;
+    background: linear-gradient(135deg, #ffffff 15%, #7efbc8 60%, #00f59b 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero-cta {
+    padding: 15px 38px;
+    border-radius: 16px;
+    border: none;
+    background: linear-gradient(135deg, #2bffb1 0%, #00f59b 50%, #10b981 100%);
+    color: #02140a;
+    font-family: 'Modam Medium', 'Modam ExtraBold', var(--ui-font);
+    font-size: 17px;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow:
+      0 14px 40px rgba(0, 245, 155, 0.38),
+      0 0 0 1px rgba(255, 255, 255, 0.25) inset;
+    transition: transform .22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow .22s ease;
+  }
+  .hero-cta:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 20px 55px rgba(0, 245, 155, 0.56), 0 0 0 1px rgba(255,255,255,0.45) inset;
+  }
+
+  /* True 3D Multi-Depth Instagram Story Card */
+  .hero-3d-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1400px;
+    animation: heroCardIn 1s cubic-bezier(0.16, 1, 0.3, 1) .08s both;
+  }
+  @keyframes heroCardIn {
+    from { opacity: 0; transform: translateY(40px) scale(0.88); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .story-3d-stage {
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform .18s ease-out;
+    animation: floatCard 6.5s ease-in-out infinite;
+  }
+  @keyframes floatCard {
+    0%, 100% { transform: translateY(0px) rotateY(14deg) rotateX(6deg); }
+    50% { transform: translateY(-12px) rotateY(9deg) rotateX(9deg); }
+  }
+  .story-3d-card {
+    width: 280px;
+    height: 496px;
+    border-radius: 34px;
+    background:
+      radial-gradient(circle at 25% 18%, rgba(0, 245, 155, 0.24), transparent 52%),
+      radial-gradient(circle at 80% 85%, rgba(16, 185, 129, 0.22), transparent 55%),
+      linear-gradient(160deg, rgba(14, 28, 21, 0.86) 0%, rgba(5, 10, 8, 0.94) 100%);
+    backdrop-filter: blur(18px);
+    border: 1.5px solid rgba(0, 245, 155, 0.45);
+    box-shadow:
+      -34px 44px 85px rgba(0, 0, 0, 0.9),
+      0 0 65px rgba(0, 245, 155, 0.22),
+      inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    cursor: pointer;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    transform-style: preserve-3d;
+  }
+  .story-3d-card::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: 34px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.22), transparent 36%, transparent 65%, rgba(0,245,155,0.26));
+    pointer-events: none;
+    transform: translateZ(-1px);
+  }
+  .card-sheen {
+    position: absolute;
+    inset: 0;
+    border-radius: 34px;
+    pointer-events: none;
+    background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 35%), rgba(255,255,255,0.16), transparent 65%);
+    mix-blend-mode: screen;
+  }
+  .card-3d-top {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transform: translateZ(26px);
+  }
+  .card-3d-bar { flex: 1; height: 3.5px; border-radius: 4px; background: rgba(255,255,255,0.16); overflow: hidden; }
+  .card-3d-bar > span { display: block; width: 72%; height: 100%; background: var(--accent2); box-shadow: 0 0 10px var(--accent2); }
+  .card-3d-center {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    transform-style: preserve-3d;
+  }
+  .card-3d-ring {
+    width: 68px;
+    height: 68px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, rgba(0, 245, 155, 0.22), rgba(16, 185, 129, 0.06));
+    border: 1px solid rgba(0, 245, 155, 0.55);
+    display: grid;
+    place-items: center;
+    transform: translateZ(44px);
+    box-shadow: 0 16px 34px rgba(0, 245, 155, 0.24);
+  }
+  .card-3d-ring span {
+    font-family: var(--display-font);
+    font-size: 30px;
+    font-weight: 900;
+    color: var(--accent2);
+    text-shadow: 0 0 18px rgba(0, 245, 155, 0.7);
+  }
+  .card-3d-headline {
+    font-family: var(--display-font);
+    font-size: 30px;
+    line-height: 1.38;
+    font-weight: 900;
+    color: #fff;
+    transform: translateZ(56px);
+    text-shadow:
+      0 2px 0 rgba(0, 245, 155, 0.35),
+      0 4px 0 rgba(0, 0, 0, 0.55),
+      0 14px 28px rgba(0, 0, 0, 0.8);
+  }
+  .card-3d-headline em {
+    font-style: normal;
+    color: var(--accent2);
+    text-shadow: 0 0 24px rgba(0, 245, 155, 0.55);
+  }
+  .card-3d-bottom {
+    height: 42px;
+    border-radius: 999px;
+    border: 1px solid rgba(0, 245, 155, 0.34);
+    background: rgba(0, 0, 0, 0.42);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #d1fae5;
+    transform: translateZ(34px);
+    box-shadow: 0 12px 26px rgba(0,0,0,0.55);
+  }
+
+  /* ================= STUDIO APP ================= */
+  .app {
+    position: relative;
+    z-index: 1;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    transform: scale(0.96);
+    transition: opacity .5s cubic-bezier(0.16, 1, 0.3, 1), transform .55s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .app.entered { opacity: 1; transform: scale(1); }
+
+  header.studio-header {
+    height: 56px;
+    background: var(--surface);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .header-left, .header-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 4px 6px;
+    border-radius: 10px;
+    transition: background .15s;
+  }
+  .brand:hover { background: rgba(255,255,255,0.05); }
+  .divider-v { width: 1px; height: 22px; background: var(--border); margin: 0 2px; }
+
+  /* Buttons */
+  .btn {
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.035);
+    color: var(--text);
+    padding: 7px 11px;
+    border-radius: 9px;
+    font-family: var(--ui-font);
+    font-weight: 500;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background .15s ease, border-color .15s ease, color .15s ease, transform .12s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .btn:hover:not(:disabled) {
+    border-color: var(--border-accent);
+    background: rgba(0, 245, 155, 0.08);
+    color: #d1fae5;
+  }
+  .btn:active:not(:disabled) { transform: scale(0.98); }
+  .btn:disabled { opacity: 0.35; cursor: not-allowed; }
+  .btn.active { border-color: var(--accent2); background: var(--accent-soft); color: #86efac; }
+  .btn-icon { padding: 7px; width: 32px; height: 32px; }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+    color: #02140a;
+    border: none;
+    font-weight: 700;
+    box-shadow: 0 6px 20px rgba(0, 245, 155, 0.22);
+  }
+  .btn-primary:hover:not(:disabled) {
+    color: #02140a;
+    background: linear-gradient(135deg, #2bffb1, #14cc8f);
+    box-shadow: 0 8px 24px rgba(0, 245, 155, 0.34);
+  }
+  .btn-danger { border-color: rgba(244, 63, 94, 0.28); color: #fda4af; }
+  .btn-danger:hover:not(:disabled) { border-color: var(--danger); background: var(--danger-soft); color: #ffe4e6; }
+
+  /* Workspace Grid */
+  .workspace {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 344px 1fr 296px;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  aside.panel {
+    background: var(--surface);
+    backdrop-filter: blur(16px);
+    overflow-y: auto;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 0;
+  }
+  aside.left-pane { border-left: 1px solid var(--border); }
+  aside.right-pane { border-right: 1px solid var(--border); }
+  aside.panel::-webkit-scrollbar { width: 5px; }
+  aside.panel::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.14); border-radius: 4px; }
+
+  /* Inspector Tabs */
+  .inspector-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    padding: 4px;
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    flex-shrink: 0;
+  }
+  .tab-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    padding: 7px 6px;
+    border-radius: 8px;
+    font-family: var(--ui-font);
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .15s ease;
+  }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active {
+    background: var(--surface-2);
+    color: var(--accent2);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.35), inset 0 0 0 1px var(--border-accent);
+  }
+  .tab-pane { display: none; flex-direction: column; gap: 10px; }
+  .tab-pane.active { display: flex; }
+
+  .card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .card-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .card-title-left { display: flex; align-items: center; gap: 6px; color: #a7f3d0; }
+  label.field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-2);
+  }
+  .field-head { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+  input[type="number"].num-in {
+    width: 50px;
+    background: rgba(0, 0, 0, 0.42);
+    border: 1px solid var(--border);
+    color: #a7f3d0;
+    border-radius: 6px;
+    padding: 2px 4px;
+    font-family: var(--ui-font);
+    font-size: 10.5px;
+    font-weight: 600;
+    text-align: center;
+    outline: none;
+    direction: ltr;
+    -moz-appearance: textfield;
+  }
+  input[type="number"].num-in::-webkit-outer-spin-button,
+  input[type="number"].num-in::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  input[type="number"].num-in:focus { border-color: var(--accent2); color: #fff; }
+
+  .row { display: flex; gap: 8px; align-items: center; }
+  .row > * { flex: 1; min-width: 0; }
+
+  input[type="text"], textarea, select {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.38);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 9px;
+    padding: 8px 10px;
+    font-family: var(--ui-font);
+    font-size: 12.5px;
+    outline: none;
+  }
+  textarea { resize: vertical; min-height: 64px; line-height: 1.6; }
+  input:focus, textarea:focus, select:focus { border-color: var(--accent2); }
+  select option { background: #0c1410; color: #f0f7f4; }
+
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    outline: none;
+    cursor: pointer;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--accent2);
+    border: 2px solid #04130b;
+    box-shadow: 0 0 10px rgba(0, 245, 155, 0.45);
+    cursor: pointer;
+  }
+  input[type="color"] {
+    width: 100%;
+    height: 32px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: rgba(0,0,0,0.38);
+    cursor: pointer;
+    padding: 3px;
+  }
+
+  .switch {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    font-size: 11px;
+    color: var(--text-2);
+  }
+  .switch input {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 34px;
+    height: 18px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.14);
+    border: 1px solid var(--border);
+    position: relative;
+    cursor: pointer;
+    transition: background .18s, border-color .18s;
+  }
+  .switch input::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #cbd5e1;
+    transition: transform .18s ease, background .18s ease;
+  }
+  .switch input:checked { background: var(--accent-soft); border-color: var(--accent2); }
+  .switch input:checked::after { transform: translateX(-16px); background: var(--accent2); }
+  .fx-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+  .fx-group:first-of-type { padding-top: 0; border-top: none; }
+  .fx-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .fx-body { display: flex; flex-direction: column; gap: 7px; transition: opacity .15s; }
+  .fx-body.off { opacity: 0.36; pointer-events: none; }
+
+  .swatches { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; }
+  .swatch {
+    aspect-ratio: 1;
+    border-radius: 7px;
+    border: 1.5px solid rgba(255,255,255,0.14);
+    cursor: pointer;
+    transition: transform .12s, border-color .12s;
+  }
+  .swatch:hover { transform: scale(1.14); border-color: #fff; }
+
+  .presets-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+
+  /* Templates Gallery */
+  .tpl-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .tpl-filter-btn {
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.035);
+    color: var(--text-2);
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-family: var(--ui-font);
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .14s ease;
+  }
+  .tpl-filter-btn:hover { border-color: var(--border-accent); color: #fff; }
+  .tpl-filter-btn.active {
+    background: var(--accent-soft);
+    border-color: var(--accent2);
+    color: var(--accent2);
+  }
+  .tpl-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 9px;
+  }
+  .tpl-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    background: rgba(0,0,0,0.35);
+    cursor: pointer;
+    padding: 0;
+    text-align: right;
+    transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+    display: flex;
+    flex-direction: column;
+  }
+  .tpl-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent2);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.5);
+  }
+  .tpl-thumb {
+    width: 100%;
+    aspect-ratio: 9 / 12;
+    padding: 12px 9px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    position: relative;
+    overflow: hidden;
+  }
+  .tpl-badge {
+    position: absolute;
+    top: 7px;
+    left: 7px;
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(0,0,0,0.52);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.18);
+    backdrop-filter: blur(6px);
+  }
+  .tpl-mini-tag { font-family: 'Modam Medium', 'Vazirmatn', sans-serif; 
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .tpl-mini-title { font-family: 'Modam ExtraBold', 'Vazirmatn', sans-serif; 
+    font-size: 14px;
+    font-weight: 900;
+    line-height: 1.3;
+    text-align: center;
+  }
+  .tpl-mini-sub { font-family: 'Modam Medium', 'Vazirmatn', sans-serif; 
+    font-size: 9.5px;
+    opacity: 0.85;
+    text-align: center;
+  }
+  .tpl-meta {
+    padding: 7px 9px;
+    background: rgba(9, 14, 12, 0.92);
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .tpl-name {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .tpl-layers-tag {
+    font-size: 9.5px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .preset-card {
+    border: 1px solid var(--border);
+    background: rgba(0,0,0,0.34);
+    border-radius: 10px;
+    padding: 9px 8px;
+    cursor: pointer;
+    text-align: center;
+    transition: border-color .15s, transform .12s, background .15s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .preset-card:hover { border-color: var(--accent2); background: rgba(0, 245, 155, 0.06); transform: translateY(-1px); }
+  .preset-preview { font-size: 12.5px; font-weight: 800; padding: 3px 9px; border-radius: 7px; line-height: 1.4; }
+  .preset-name { font-size: 10.5px; color: var(--muted); }
+
+  .grad-presets { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+  .grad-chip { height: 22px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.18); cursor: pointer; transition: transform .12s; }
+  .grad-chip:hover { transform: scale(1.08); border-color: #fff; }
+
+  .grad-editor { display: flex; flex-direction: column; gap: 9px; padding-top: 8px; border-top: 1px solid var(--border); }
+  .grad-bar-wrap { position: relative; height: 26px; margin: 4px 6px 10px 6px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.22); cursor: crosshair; touch-action: none; }
+  .grad-stop {
+    position: absolute; bottom: -9px; width: 14px; height: 14px; border-radius: 50%;
+    transform: translateX(-50%); border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.75); cursor: ew-resize;
+  }
+  .grad-stop.active { border-color: var(--accent2); transform: translateX(-50%) scale(1.22); z-index: 2; }
+
+  /* ================= STAGE ================= */
+  .stage-wrap {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 14px 16px 10px;
+    gap: 10px;
+    min-width: 0;
+    min-height: 0;
+  }
+  .canvas-frame {
+    position: relative;
+    height: calc(100vh - 122px);
+    max-height: 100%;
+    max-width: 100%;
+    aspect-ratio: 9 / 16;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 26px 70px rgba(0,0,0,0.85), 0 0 0 1px rgba(255,255,255,0.12);
+    background: #0a120e;
+    user-select: none;
+    touch-action: none;
+  }
+  .canvas-frame.checker-bg {
+    background-color: #141c18;
+    background-image:
+      linear-gradient(45deg, #1d2722 25%, transparent 25%),
+      linear-gradient(-45deg, #1d2722 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #1d2722 75%),
+      linear-gradient(-45deg, transparent 75%, #1d2722 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+  }
+  canvas#bgCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+  .canvas-frame.checker-bg canvas#bgCanvas { opacity: 0; }
+  .canvas-frame.text-tool-mode,
+  .canvas-frame.text-tool-mode .text-overlay { cursor: text !important; }
+  .canvas-frame.text-tool-mode { box-shadow: 0 26px 70px rgba(0,0,0,0.85), 0 0 0 2px var(--accent2); }
+
+  .text-overlay { position: absolute; top: 0; left: 0; width: 1080px; height: 1920px; transform-origin: top left; overflow: hidden; }
+  .text-wrap {
+    position: absolute; transform-origin: center center; cursor: grab;
+    border: 2px dashed transparent; border-radius: 16px; transition: border-color .12s;
+  }
+  .text-wrap:active { cursor: grabbing; }
+  .text-wrap.active { border-color: rgba(0, 245, 155, 0.85); }
+  .text-wrap.editing { cursor: text; border-style: solid; border-color: var(--accent2); }
+  .canvas-frame.clean-preview .text-wrap { border-color: transparent !important; }
+  .canvas-frame.clean-preview .resize-handle,
+  .canvas-frame.clean-preview .safe-layer,
+  .canvas-frame.clean-preview .snap-line { display: none !important; }
+
+
+  .text-box-bg { position: absolute; inset: 0; pointer-events: none; }
+  .text-content {
+    position: relative; min-width: 60px; width: max-content; max-width: none;
+    outline: none; white-space: pre-wrap; word-break: break-word; user-select: none;
+  }
+  .text-wrap.fixed-w .text-content { width: 100%; }
+  .text-wrap.editing .text-content { user-select: text; -webkit-user-select: text; cursor: text; }
+
+  .resize-handle {
+    position: absolute; width: 16px; height: 16px; border-radius: 50%;
+    background: var(--accent2); border: 2.5px solid #041209;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.65); display: none; z-index: 5;
+  }
+  .text-wrap.active:not(.editing) .resize-handle { display: block; }
+  .rh-br { right: -9px; bottom: -9px; cursor: nwse-resize; }
+  .rh-bl { left: -9px; bottom: -9px; cursor: nesw-resize; }
+  .rh-r  { right: -9px; top: 50%; transform: translateY(-50%); cursor: ew-resize; width: 12px; height: 28px; border-radius: 6px; }
+  .rh-l  { left: -9px; top: 50%; transform: translateY(-50%); cursor: ew-resize; width: 12px; height: 28px; border-radius: 6px; }
+
+  .snap-line { position: absolute; background: rgba(0, 245, 155, 0.82); pointer-events: none; display: none; }
+  .snap-line.v { width: 2px; top: 0; bottom: 0; left: 50%; }
+  .snap-line.h { height: 2px; left: 0; right: 0; top: 50%; }
+  .snap-line.show { display: block; }
+
+  .safe-layer { pointer-events: none; position: absolute; inset: 0; display: none; }
+  .safe-layer.show { display: block; }
+  .safe-story-top { position: absolute; top: 0; left: 0; right: 0; height: 13%; background: rgba(244,63,94,.14); border-bottom: 1.5px dashed rgba(244,63,94,.65); }
+  .safe-story-bottom { position: absolute; bottom: 0; left: 0; right: 0; height: 18%; background: rgba(244,63,94,.14); border-top: 1.5px dashed rgba(244,63,94,.65); }
+  .safe-reels-right { position: absolute; bottom: 22%; right: 0; width: 16%; height: 42%; background: rgba(250,204,21,.13); border-top: 1.5px dashed rgba(250,204,21,.65); border-left: 1.5px dashed rgba(250,204,21,.65); display: flex; align-items: center; justify-content: center; }
+  .safe-reels-right::after { content: 'لایک'; writing-mode: vertical-rl; font-size: 10px; font-weight: 700; color: rgba(250,204,21,0.85); }
+  .safe-reels-bottom { position: absolute; bottom: 0; left: 0; right: 0; height: 22%; background: rgba(244,63,94,.14); border-top: 1.5px dashed rgba(244,63,94,.65); }
+  .safe-feed-crop { position: absolute; left: 0; right: 0; top: 14.8%; bottom: 14.8%; border-top: 1.5px dashed rgba(0,245,155,.65); border-bottom: 1.5px dashed rgba(0,245,155,.65); }
+  .safe-thirds {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(to right, transparent 33.2%, rgba(255,255,255,0.22) 33.3%, transparent 33.4%, transparent 66.5%, rgba(255,255,255,0.22) 66.6%, transparent 66.7%),
+      linear-gradient(to bottom, transparent 33.2%, rgba(255,255,255,0.22) 33.3%, transparent 33.4%, transparent 66.5%, rgba(255,255,255,0.22) 66.6%, transparent 66.7%);
+  }
+
+  .stage-footer { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; font-size: 11px; color: var(--muted); }
+  .stage-pill {
+    display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+    background: rgba(255,255,255,0.035); border: 1px solid var(--border); color: var(--text-2); direction: ltr;
+  }
+
+  .layer-item {
+    background: rgba(0, 0, 0, 0.34); border: 1px solid var(--border); border-radius: 9px;
+    padding: 8px 10px; display: flex; align-items: center; justify-content: space-between;
+    gap: 6px; cursor: pointer; font-size: 12px;
+  }
+  .layer-item.active { border-color: var(--accent2); background: var(--accent-soft); }
+  .layer-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 135px; font-weight: 500; }
+  .layer-vis { background: transparent; border: none; color: var(--text-2); cursor: pointer; padding: 3px; border-radius: 6px; display: grid; place-items: center; }
+  .layer-vis:hover { color: #fff; background: rgba(255,255,255,0.08); }
+  .layer-vis.hidden-layer { color: var(--muted); opacity: 0.55; }
+
+  .hint { font-size: 11px; color: var(--muted); line-height: 1.6; }
+  .grid-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+
+  .toast-wrap { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 120; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+  .toast {
+    padding: 9px 16px; border-radius: 999px; background: rgba(11, 20, 16, 0.96);
+    border: 1px solid var(--border-accent); color: var(--text); font-size: 12px; font-weight: 500;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.65); animation: toastIn .25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .toast.error { border-color: var(--danger); color: #fecdd3; }
+
+  /* Neon-Green Equalizer Voice Pod */
+  .voice-pod {
+    background: rgba(5, 13, 10, 0.78);
+    border: 1px solid rgba(0, 245, 155, 0.24);
+    border-radius: 12px;
+    padding: 9px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: border-color .2s ease, box-shadow .2s ease;
+  }
+  .voice-pod.recording {
+    border-color: #00f59b;
+    box-shadow: 0 0 22px rgba(0, 245, 155, 0.24), inset 0 0 14px rgba(0, 245, 155, 0.08);
+  }
+  .voice-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .voice-btn {
+    flex: 1;
+    border-color: rgba(0, 245, 155, 0.35);
+    background: linear-gradient(135deg, rgba(0, 245, 155, 0.14), rgba(16, 185, 129, 0.08));
+    color: #bbf7d0;
+    font-weight: 700;
+  }
+  .voice-btn:hover:not(:disabled) {
+    border-color: #00f59b;
+    background: rgba(0, 245, 155, 0.2);
+    color: #ffffff;
+  }
+  .voice-btn.recording {
+    border-color: #00f59b;
+    background: linear-gradient(135deg, #00f59b, #10b981);
+    color: #02140a;
+    box-shadow: 0 0 18px rgba(0, 245, 155, 0.45);
+  }
+  .rec-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #02140a;
+    display: none;
+    animation: recPulse 0.9s ease-in-out infinite;
+  }
+  .voice-btn.recording .rec-dot { display: inline-block; }
+  .voice-btn.recording .mic-ico { display: none; }
+  @keyframes recPulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.4); opacity: 0.4; }
+  }
+  .voice-lang {
+    width: auto !important;
+    min-width: 74px;
+    padding: 6px 8px !important;
+    font-size: 11px !important;
+  }
+  .voice-eq-wrap {
+    position: relative;
+    height: 36px;
+    border-radius: 9px;
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(0, 245, 155, 0.14);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  canvas#voiceEqCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .voice-status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 10.5px;
+    color: var(--text-2);
+    min-height: 18px;
+  }
+  .voice-status.is-error { color: #fda4af; }
+  .voice-demo-btn {
+    border: 1px solid rgba(0, 245, 155, 0.4);
+    background: rgba(0, 245, 155, 0.12);
+    color: #00f59b;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-family: var(--ui-font);
+    font-size: 10.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .voice-demo-btn:hover { background: rgba(0, 245, 155, 0.24); }
+  @keyframes toastIn { from { opacity: 0; transform: translateY(10px) scale(0.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 100; background: rgba(2, 6, 4, 0.72);
+    backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal-backdrop.show { display: flex; }
+  .modal-card {
+    width: 100%; max-width: 440px; background: #0b120f; border: 1px solid var(--border-accent);
+    border-radius: 16px; padding: 18px; box-shadow: 0 24px 60px rgba(0,0,0,0.8);
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .shortcut-row { display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; padding: 6px 0; border-bottom: 1px solid var(--border); }
+  .shortcut-row:last-child { border-bottom: none; }
+  .mic-perm-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(0, 245, 155, 0.2), rgba(16, 185, 129, 0.08));
+    border: 1px solid rgba(0, 245, 155, 0.45);
+    color: #00f59b;
+    display: grid;
+    place-items: center;
+    margin: 4px auto 2px;
+    box-shadow: 0 0 28px rgba(0, 245, 155, 0.24);
+  }
+  .mic-perm-icon svg { width: 26px; height: 26px; }
+  .mic-perm-title { text-align: center; font-size: 16px; font-weight: 800; color: #fff; }
+  .mic-perm-desc { text-align: center; font-size: 12.5px; line-height: 1.8; color: var(--text-2); }
+  kbd {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px;
+    padding: 3px 7px; border-radius: 6px; background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.14); color: #a7f3d0; direction: ltr;
+  }
+
+
+  .brand {
+    direction: ltr;
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 9px;
+  }
+  .brand-logo-img {
+    height: 26px;
+    width: auto;
+    display: block;
+    flex-shrink: 0;
+    filter: drop-shadow(0 0 8px rgba(45, 255, 45, 0.55));
+    transition: transform .2s ease, filter .2s ease;
+  }
+  .brand:hover .brand-logo-img {
+    transform: scale(1.06);
+    filter: drop-shadow(0 0 13px rgba(45, 255, 45, 0.85));
+  }
+  .brand-wordmark {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 800;
+    font-size: 13.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #ecfdf5;
+    text-shadow: 0 0 12px rgba(0, 245, 155, 0.45);
+    white-space: nowrap;
+  }
+  .card-3d-logo-img {
+    width: 76%;
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 0 14px rgba(45, 255, 45, 0.7));
+  }
+
+  @media (max-width: 1120px) { .workspace { grid-template-columns: 300px 1fr 250px; } }
+  .mobile-only-tab { display: none; }
+  .mobile-sub-rail, .mobile-bottom-nav, .mobile-drawer-head, .mobile-size-pill { display: none; }
+
+  @media (max-width: 900px) {
+    html, body { height: 100dvh; width: 100vw; overflow: hidden; overflow-x: hidden; }
+    .hero-main { padding: 14px 16px 22px; }
+    .hero-inner { grid-template-columns: 1fr; text-align: center; gap: 20px; }
+    .hero-copy { align-items: center; gap: 14px; }
+    .hero-title { white-space: normal; font-size: clamp(30px, 8.5vw, 44px); }
+    .hero-cta { padding: 13px 32px; font-size: 16px; }
+    .story-3d-card { width: 196px; height: 348px; border-radius: 26px; padding: 14px; }
+    .card-3d-ring { width: 50px; height: 50px; border-radius: 15px; }
+    .card-3d-ring span { font-size: 22px; }
+    .card-3d-headline { font-size: 21px; }
+    .card-3d-bottom { height: 34px; font-size: 11px; padding: 0 12px; }
+
+    .app { height: 100dvh; width: 100vw; overflow: hidden; }
+    header.studio-header {
+      height: 46px;
+      padding: 0 8px;
+      gap: 4px;
+      flex-wrap: nowrap;
+      overflow: hidden;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .header-left, .header-right { gap: 4px; }
+    .brand { padding: 2px; gap: 6px; }
+    .brand-logo-img { height: 20px; }
+    .brand-wordmark { display: inline; font-size: 10px; letter-spacing: 0.08em; }
+    .brand-badge { width: 28px; height: 28px; font-size: 13px; border-radius: 8px; }
+    .divider-v { display: none; }
+    .desktop-only-hdr { display: none !important; }
+    header.studio-header .btn { padding: 5px 8px; font-size: 11px; border-radius: 8px; }
+    header.studio-header .btn-icon { width: 30px; height: 30px; padding: 5px; }
+    #textToolBtn span { display: inline; font-size: 11px; }
+    #exportBtn span { font-size: 11px; }
+
+    /* Sketch-faithful mobile studio grid:
+       RTL Col 1 (Right, 66px) = Vertical Sub-tool Rail
+       RTL Col 2 (Left/Center, 1fr) = Big Fixed Preview Stage
+       Row 2 (full width, auto) = Collapsible Contextual Drawer
+       Row 3 (full width, auto) = 4-Tab Bottom Navigation Bar */
+    .workspace {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 66px 1fr;
+      grid-template-rows: 1fr auto auto;
+      min-height: 0;
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Right Vertical Sub-Tool Rail */
+    .mobile-sub-rail {
+      display: flex;
+      flex-direction: column;
+      grid-column: 1;
+      grid-row: 1;
+      background: rgba(8, 16, 12, 0.96);
+      border-left: 1px solid var(--border-accent);
+      overflow-y: auto;
+      overflow-x: hidden;
+      z-index: 20;
+    }
+    .m-rail-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 12px 4px;
+      min-height: 62px;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 10px;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.25;
+      cursor: pointer;
+      transition: all .16s ease;
+      position: relative;
+    }
+    .m-rail-btn svg { width: 18px; height: 18px; stroke-width: 2; flex-shrink: 0; }
+    .m-rail-btn.active {
+      color: var(--accent2);
+      background: rgba(0, 245, 155, 0.12);
+    }
+    .m-rail-btn.active::before {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 18%;
+      bottom: 18%;
+      width: 3px;
+      border-radius: 3px 0 0 3px;
+      background: var(--accent2);
+      box-shadow: 0 0 8px rgba(0, 245, 155, 0.7);
+    }
+
+    /* Big Fixed Preview Stage */
+    .stage-wrap {
+      grid-column: 2;
+      grid-row: 1;
+      min-height: 0;
+      min-width: 0;
+      width: 100%;
+      height: 100%;
+      padding: 6px 6px 4px;
+      gap: 4px;
+      position: relative;
+    }
+    .canvas-frame {
+      height: 100%;
+      max-height: calc(100% - 34px);
+      max-width: 100%;
+      width: auto;
+      border-radius: 12px;
+      touch-action: none;
+    }
+    .stage-footer { display: none; }
+
+    /* Mobile Quick Size Pill right under preview */
+    .mobile-size-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: rgba(10, 22, 16, 0.92);
+      border: 1px solid var(--border-accent);
+      border-radius: 999px;
+      padding: 3px 8px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.4);
+      flex-shrink: 0;
+      z-index: 15;
+    }
+    .m-size-btn {
+      width: 28px;
+      height: 24px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 245, 155, 0.25);
+      background: rgba(0, 245, 155, 0.1);
+      color: var(--accent2);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .m-size-btn:active { background: var(--accent2); color: #02120b; }
+    .m-size-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text);
+      min-width: 54px;
+      text-align: center;
+      direction: ltr;
+    }
+
+    /* Hide desktop inspector tabs inside left-pane on mobile */
+    .inspector-tabs { display: none !important; }
+
+    /* Collapsible Contextual Drawer */
+    aside.left-pane, aside.right-pane {
+      display: none !important;
+      grid-column: 1 / -1;
+      grid-row: 2;
+      width: 100%;
+      max-height: 36dvh;
+      min-height: 0;
+      border: none;
+      border-top: 1px solid var(--border-accent);
+      border-radius: 16px 16px 0 0;
+      background: rgba(9, 18, 13, 0.98);
+      padding: 0 10px 10px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.6);
+      z-index: 30;
+    }
+    .workspace.m-drawer-left aside.left-pane { display: flex !important; }
+    .workspace.m-drawer-right aside.right-pane { display: flex !important; }
+
+    .workspace.m-drawer-left aside.left-pane .tab-pane { display: flex !important; flex-direction: column; gap: 8px; }
+    aside.left-pane .card, aside.right-pane .card { display: none !important; }
+    aside.left-pane .card.m-card-active, aside.right-pane .card.m-card-active { display: flex !important; }
+    aside.right-pane .card.mobile-quick-tools.m-card-active { display: grid !important; grid-template-columns: 1fr 1fr; gap: 6px; }
+
+    .mobile-drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      background: rgba(9, 18, 13, 0.98);
+      padding: 8px 2px 6px;
+      margin-bottom: 4px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      z-index: 5;
+    }
+    .m-drawer-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent2);
+    }
+    .m-drawer-close {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Bottom 4-Tab Main Navigation Bar */
+    .mobile-bottom-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-column: 1 / -1;
+      grid-row: 3;
+      background: rgba(5, 11, 8, 0.98);
+      border-top: 1px solid var(--border-accent);
+      padding: 4px 4px calc(5px + env(safe-area-inset-bottom, 0px));
+      gap: 4px;
+      z-index: 40;
+    }
+    .m-nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 2px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all .16s ease;
+    }
+    .m-nav-btn svg { width: 17px; height: 17px; stroke-width: 2; }
+    .m-nav-btn.active {
+      color: #02120b;
+      background: linear-gradient(135deg, var(--accent2), var(--accent));
+      box-shadow: 0 4px 12px rgba(0, 245, 155, 0.25);
+    }
+
+    .card { padding: 10px; gap: 8px; }
+    .row { gap: 6px; }
+    .resize-handle { width: 26px; height: 26px; border-width: 2.5px; }
+    .rh-r, .rh-l { width: 18px; height: 38px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="ambient-bg"></div>
+
+<!-- 3D HOOK HERO LANDING -->
+<section class="hero" id="heroScreen">
+  <canvas id="heroThreeCanvas" width="758" height="812"></canvas>
+  <div class="hero-vignette"></div>
+
+  <div class="hero-main">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <h1 class="hero-title">آدمارو <span>میخکوب</span> کن با استوری‌هات</h1>
+        <button class="hero-cta" id="enterStudioBtn">
+          <span>شروع کن</span>
+          <svg class="icon" viewBox="0 0 24 24"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg>
+        </button>
+      </div>
+
+      <div class="hero-3d-wrap">
+        <div class="story-3d-stage" id="story3dStage" style="">
+          <div class="story-3d-card" id="heroCardBtn" title="کلیک کن و وارد استودیو شو" style="--mx: 77.4%; --my: -17.2%;">
+            <div class="card-sheen"></div>
+            <div class="card-3d-top">
+              <div class="card-3d-bar"><span></span></div>
+              <div class="card-3d-bar"></div>
+              <div class="card-3d-bar"></div>
+            </div>
+            <div class="card-3d-center">
+              <div class="card-3d-ring"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4NTEuNTggNDYzLjc0Ij48ZGVmcz48c3R5bGU+LmNscy0xe2ZpbGw6IzM5ZmYxNDt9PC9zdHlsZT48L2RlZnM+PGcgaWQ9IkxheWVyXzIiIGRhdGEtbmFtZT0iTGF5ZXIgMiI+PGcgaWQ9IkxheWVyXzEtMiIgZGF0YS1uYW1lPSJMYXllciAxIj48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0yMDMuMiwxNzQuNjRsMy4zOSwxNC42MWguMUMyMDUuMzEsMTgzLjQyLDIwNC4xMiwxNzguMzksMjAzLjIsMTc0LjY0Wm0tNjcuNzEsNzYuMjFoLS4wOWwxLjYxLDUuOTJaIi8+PHBhdGggY2xhc3M9ImNscy0xIiBkPSJNODUxLjQ5LDMxMS43N3EwLDU2LjU1LTQyLjg1LDk0LjQzYy0xLjEzLDEtMi4zOCwyLjA4LTMuODYsMy4yOGExNjcuOTQsMTY3Ljk0LDAsMCwxLTM1LjI4LDIyQzczNiw0NDcuMzIsNzAyLDQ1NC4zNyw3MDIsNDU0LjM3Yy0zNy4yNCw4LjItOTkuNDcsMTYuMDktMTcwLjgxLTMuMDctNTkuMTUtMTUuODgtOTcuNTMtNDMuMDktMTA1LjctNDktMjYuMjItMTktNjMuODYtNDYuNjUtODQuNzctOTYuNTEtMTIuNzItMzAuMzItMTUuMDktNjAuNC0xMy4wNy04Ni4yOUwyOTcsMzMyLjE0YTcyLjI5LDcyLjI5LDAsMCwxLTc3LjUsNTIuOTJjLTMwLjEzLTMuMTktNTQuNjctMjUuODEtNjIuNjEtNTUuMDZsLTE5Ljg2LTczLjA3LDAtLjE2LTEuNTItNS45Mi0xNS44NC02MS42cS0xLjc1LTguNjYtNC0xNy44N2MtMS42OS02Ljg1LTMuNDktMTMuNC01LjM1LTE5LjY1YTQzMy4xMiw0MzMuMTIsMCwwLDAtMjIuNTUsNjcuNDhDNjMuMTEsMzE5Ljk0LDgwLjE2LDQwOC4yOSw5Ni4xNyw0NjJjLTYuMzMsMS42MS0xNS40OSwyLjktMjUuMjgsMC0zMC42OS05LjA4LTQzLjgxLTUyLjI5LTU0LjM4LTEwNC4xNy00Mi0yMDYuMzcsOC43Ny0yOTIuMzgsMTQuOC0zMDEsNC01LjY3LDE1LjU3LTIyLjI5LDMwLjg5LTIyLjI5aDBjLjgyLS4yNiwxLjQ2LS40NSwxLjkxLS41NywyOS41Ny04LjM0LDY1LjkxLDkuNTgsOTAuOCw0NC40MiwwLDAsMjguMzcsMzguODcsMzYuNjksNjEuNjVhMjcwLjI2LDI3MC4yNiwwLDAsMSw5LjgyLDI3LjY1Yy4yMy43LjgzLDMsMS43LDYuNmwuMDguMzQsMy4zOSwxNC42MSwxNC4yOCw2MS42YzMuNzIsMTYsNi40MSwyOCw2LjQxLDI4QTQyOS4yNiw0MjkuMjYsMCwwLDEsMjUxLjQsMTY2Ljg3YzE5LjUyLTU0LDQ3LjEtMTMwLjIyLDExNi40My0xNTcuMjcsMTcuMTgtNi43MSw0Ni43OC0xNC4yMyw4OC4zNC02LTExLjM5LDEzLjE3LTkzLjg0LDExMS40Ni02MS4yNCwyMTQuMTQsOS45LDMxLjE5LDI2Ljg4LDUxLjc3LDM5Ljc5LDY3LjMzLDc1Ljg0LDkxLjM2LDE4Ny4xMSw5OC4zMSwxOTcuNjEsOTguODEsMzAsMS40MywxMTIuODIsNS4zOCwxMzQtNDAuNiwxMy41MS0yOS4yNywwLTc0LjE5LTI4LjM0LTk0LjIxLTMwLTIxLjItNTQuNDcsMS4wNi0xNTQtMy4wNy01OC0yLjQtODAuMjktMTEuMjQtOTcuMjctMjUuMjctNi40My01LjMyLTI3Ljc5LTI0LjMzLTM0LjQ3LTU1LjkyQzQ0My43NCwxMjQuMTQsNDY1LjMsOTAsNDc1LjcsNzZjLjE4LS4yNCwyLjA1LTIuNzksNC4yMS01LjM5QzUxOCwyNC43Myw2MTEuNjYsMTAuMTEsNjExLjY2LDEwLjExLDY1NC45LDMuNDMsNzExLjUyLTUuMzIsNzU4LjcyLDI1LjQzYzIzLjE1LDE1LjA4LDMxLjEzLDMxLjI1LDMzLjIxLDM1Ljc2LDE0LjMxLDMxLjE2LDIuMzQsNjIuNTktMSw3MC43MSwxLjkxLTM5LjQ3LTEwLjY3LTYwLjc2LTE5LjE1LTcxLjI0QzcxOC42LTUsNTU4LjE4LDIyLjE3LDUyMiw5Ny40M2MtMTIuMTYsMjUuMzItMTMuNzQsNjMuMzMsNS4wNyw4MC40MywxNy4yNiwxNS42OCw0MCwzLjQyLDk1LjI3LTEuNTQsNDUuNjUtNC4wOSwxMjMuODYtMTEuMTEsMTc2Ljk0LDI5Ljg3LDEzLjc3LDEwLjY0LDMwLjUxLDI4LjEsNDMuMyw1Ny42OEExMDcuNzcsMTA3Ljc3LDAsMCwxLDg1MS40OSwzMTEuNzdaIi8+PC9nPjwvZz48L3N2Zz4=" alt="MOKAN STORY Logo" class="card-3d-logo-img"></div>
+              <div class="card-3d-headline">موکان <em>استوری</em></div>
+            </div>
+            <div class="card-3d-bottom">
+              <span>ورود به استودیو</span>
+              <svg class="icon" style="color:var(--accent2)" viewBox="0 0 24 24"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN STUDIO -->
+<div class="app" id="studioApp">
+  <header class="studio-header">
+    <div class="header-left">
+      <div class="brand" id="backHeroBtn" title="بازگشت به صفحه شروع">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4NTEuNTggNDYzLjc0Ij48ZGVmcz48c3R5bGU+LmNscy0xe2ZpbGw6IzM5ZmYxNDt9PC9zdHlsZT48L2RlZnM+PGcgaWQ9IkxheWVyXzIiIGRhdGEtbmFtZT0iTGF5ZXIgMiI+PGcgaWQ9IkxheWVyXzEtMiIgZGF0YS1uYW1lPSJMYXllciAxIj48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0yMDMuMiwxNzQuNjRsMy4zOSwxNC42MWguMUMyMDUuMzEsMTgzLjQyLDIwNC4xMiwxNzguMzksMjAzLjIsMTc0LjY0Wm0tNjcuNzEsNzYuMjFoLS4wOWwxLjYxLDUuOTJaIi8+PHBhdGggY2xhc3M9ImNscy0xIiBkPSJNODUxLjQ5LDMxMS43N3EwLDU2LjU1LTQyLjg1LDk0LjQzYy0xLjEzLDEtMi4zOCwyLjA4LTMuODYsMy4yOGExNjcuOTQsMTY3Ljk0LDAsMCwxLTM1LjI4LDIyQzczNiw0NDcuMzIsNzAyLDQ1NC4zNyw3MDIsNDU0LjM3Yy0zNy4yNCw4LjItOTkuNDcsMTYuMDktMTcwLjgxLTMuMDctNTkuMTUtMTUuODgtOTcuNTMtNDMuMDktMTA1LjctNDktMjYuMjItMTktNjMuODYtNDYuNjUtODQuNzctOTYuNTEtMTIuNzItMzAuMzItMTUuMDktNjAuNC0xMy4wNy04Ni4yOUwyOTcsMzMyLjE0YTcyLjI5LDcyLjI5LDAsMCwxLTc3LjUsNTIuOTJjLTMwLjEzLTMuMTktNTQuNjctMjUuODEtNjIuNjEtNTUuMDZsLTE5Ljg2LTczLjA3LDAtLjE2LTEuNTItNS45Mi0xNS44NC02MS42cS0xLjc1LTguNjYtNC0xNy44N2MtMS42OS02Ljg1LTMuNDktMTMuNC01LjM1LTE5LjY1YTQzMy4xMiw0MzMuMTIsMCwwLDAtMjIuNTUsNjcuNDhDNjMuMTEsMzE5Ljk0LDgwLjE2LDQwOC4yOSw5Ni4xNyw0NjJjLTYuMzMsMS42MS0xNS40OSwyLjktMjUuMjgsMC0zMC42OS05LjA4LTQzLjgxLTUyLjI5LTU0LjM4LTEwNC4xNy00Mi0yMDYuMzcsOC43Ny0yOTIuMzgsMTQuOC0zMDEsNC01LjY3LDE1LjU3LTIyLjI5LDMwLjg5LTIyLjI5aDBjLjgyLS4yNiwxLjQ2LS40NSwxLjkxLS41NywyOS41Ny04LjM0LDY1LjkxLDkuNTgsOTAuOCw0NC40MiwwLDAsMjguMzcsMzguODcsMzYuNjksNjEuNjVhMjcwLjI2LDI3MC4yNiwwLDAsMSw5LjgyLDI3LjY1Yy4yMy43LjgzLDMsMS43LDYuNmwuMDguMzQsMy4zOSwxNC42MSwxNC4yOCw2MS42YzMuNzIsMTYsNi40MSwyOCw2LjQxLDI4QTQyOS4yNiw0MjkuMjYsMCwwLDEsMjUxLjQsMTY2Ljg3YzE5LjUyLTU0LDQ3LjEtMTMwLjIyLDExNi40My0xNTcuMjcsMTcuMTgtNi43MSw0Ni43OC0xNC4yMyw4OC4zNC02LTExLjM5LDEzLjE3LTkzLjg0LDExMS40Ni02MS4yNCwyMTQuMTQsOS45LDMxLjE5LDI2Ljg4LDUxLjc3LDM5Ljc5LDY3LjMzLDc1Ljg0LDkxLjM2LDE4Ny4xMSw5OC4zMSwxOTcuNjEsOTguODEsMzAsMS40MywxMTIuODIsNS4zOCwxMzQtNDAuNiwxMy41MS0yOS4yNywwLTc0LjE5LTI4LjM0LTk0LjIxLTMwLTIxLjItNTQuNDcsMS4wNi0xNTQtMy4wNy01OC0yLjQtODAuMjktMTEuMjQtOTcuMjctMjUuMjctNi40My01LjMyLTI3Ljc5LTI0LjMzLTM0LjQ3LTU1LjkyQzQ0My43NCwxMjQuMTQsNDY1LjMsOTAsNDc1LjcsNzZjLjE4LS4yNCwyLjA1LTIuNzksNC4yMS01LjM5QzUxOCwyNC43Myw2MTEuNjYsMTAuMTEsNjExLjY2LDEwLjExLDY1NC45LDMuNDMsNzExLjUyLTUuMzIsNzU4LjcyLDI1LjQzYzIzLjE1LDE1LjA4LDMxLjEzLDMxLjI1LDMzLjIxLDM1Ljc2LDE0LjMxLDMxLjE2LDIuMzQsNjIuNTktMSw3MC43MSwxLjkxLTM5LjQ3LTEwLjY3LTYwLjc2LTE5LjE1LTcxLjI0QzcxOC42LTUsNTU4LjE4LDIyLjE3LDUyMiw5Ny40M2MtMTIuMTYsMjUuMzItMTMuNzQsNjMuMzMsNS4wNyw4MC40MywxNy4yNiwxNS42OCw0MCwzLjQyLDk1LjI3LTEuNTQsNDUuNjUtNC4wOSwxMjMuODYtMTEuMTEsMTc2Ljk0LDI5Ljg3LDEzLjc3LDEwLjY0LDMwLjUxLDI4LjEsNDMuMyw1Ny42OEExMDcuNzcsMTA3Ljc3LDAsMCwxLDg1MS40OSwzMTEuNzdaIi8+PC9nPjwvZz48L3N2Zz4=" alt="MOKAN STORY" class="brand-logo-img">
+        <span class="brand-wordmark">MOKAN STORY</span>
+      </div>
+      <div class="divider-v"></div>
+      <button class="btn btn-icon" id="undoBtn" title="بازگشت (Ctrl+Z)" disabled="">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M3 7v6h6"></path><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"></path></svg>
+      </button>
+      <button class="btn btn-icon" id="redoBtn" title="جلو (Ctrl+Shift+Z)" disabled="">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M21 7v6h-6"></path><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3L21 13"></path></svg>
+      </button>
+      <div class="divider-v"></div>
+      <button class="btn" id="textToolBtn" title="ابزار متن (کلید T) — هر جای صفحه کلیک کنید متن جدید می‌نویسد">
+        <svg class="icon" viewBox="0 0 24 24"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg>
+        <span>ابزار متن (T)</span>
+      </button>
+    </div>
+
+    <div class="header-right">
+      <label class="btn desktop-only-hdr" title="بارگذاری تصویر پس‌زمینه برای پیش‌نمایش">
+        <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+        <span>عکس پس‌زمینه</span>
+        <input type="file" id="bgFile" accept="image/*" hidden="">
+      </label>
+      <label class="btn desktop-only-hdr" title="افزودن فونت TTF / OTF / WOFF">
+        <svg class="icon" viewBox="0 0 24 24"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg>
+        <span>افزودن فونت</span>
+        <input type="file" id="fontFile" accept=".ttf,.otf,.woff,.woff2" multiple="" hidden="">
+      </label>
+      <button class="btn desktop-only-hdr" id="checkerBtn" title="نمایش پس‌زمینه شطرنجی شفاف">
+        <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+        <span>شفاف</span>
+      </button>
+      <button class="btn desktop-only-hdr" id="cleanPreviewBtn" title="مخفی کردن کادر انتخاب و گریدها">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+        <span>پیش‌نمایش تمیز</span>
+      </button>
+      <button class="btn desktop-only-hdr btn-icon" id="shortcutsBtn" title="کلیدهای میانبر">
+        <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+      </button>
+      <div class="divider-v"></div>
+      <button class="btn desktop-only-hdr" id="exportWithBgBtn" title="خروجی PNG همراه با پس‌زمینه">
+        <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M12 8v8"></path><path d="m8 12 4 4 4-4"></path></svg>
+        <span>با پس‌زمینه</span>
+      </button>
+      <button class="btn btn-primary" id="exportBtn" title="دانلود خروجی PNG شفاف (فقط متن و کادر)">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+        <span>خروجی PNG شفاف</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="workspace" id="workspace">
+    <!-- MOBILE RIGHT VERTICAL SUB-TOOL RAIL -->
+    <nav class="mobile-sub-rail" id="mobileSubRail" aria-label="ابزارهای بخش فعال"><button type="button" class="m-rail-btn" data-mgroup="typo-para"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="21" y1="6" x2="3" y2="6"></line><line x1="21" y1="12" x2="9" y2="12"></line><line x1="21" y1="18" x2="6" y2="18"></line></svg><span>پاراگراف</span></button><button type="button" class="m-rail-btn" data-mgroup="typo-char"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg><span>تنظیمات متن</span></button><button type="button" class="m-rail-btn" data-mgroup="typo-text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path></svg><span>متن و صدا</span></button><button type="button" class="m-rail-btn" data-mgroup="typo-color"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"></circle><path d="M12 3v18"></path><path d="M12 12l6.5 6.5"></path></svg><span>رنگ متن</span></button><button type="button" class="m-rail-btn" data-mgroup="typo-fx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg><span>افکت‌ها</span></button></nav>
+
+    <!-- LEFT INSPECTOR -->
+    <aside class="panel left-pane">
+      <div class="mobile-drawer-head">
+        <span class="m-drawer-title" id="mDrawerTitleLeft">تنظیمات</span>
+        <button type="button" class="m-drawer-close" data-close-drawer="">بستن ⌄</button>
+      </div>
+      <div class="inspector-tabs" role="tablist">
+        <button class="tab-btn active" data-tab="typo">تایپوگرافی</button>
+        <button class="tab-btn" data-tab="color">رنگ و افکت</button>
+        <button class="tab-btn" data-tab="box">کادر و استایل</button>
+        <button class="tab-btn" data-tab="templates">قالب‌ها</button>
+        <button class="tab-btn mobile-only-tab" data-tab="mobile-right">بوم و لایه</button>
+      </div>
+
+      <!-- TAB 1: TYPOGRAPHY -->
+      <div class="tab-pane active" id="tab-typo">
+        <div class="card" data-mgroup="typo-text">
+          <div class="card-title">
+            <span class="card-title-left">متن لایه فعال و تایپ صوتی</span>
+            <button class="btn" id="addTextBtn" style="padding:4px 9px;font-size:11px;">+ لایه جدید</button>
+          </div>
+          <textarea id="txtInput" placeholder="متن را بنویسید، روی صفحه دبل‌کلیک کنید یا با دکمه ویس صحبت کنید..."></textarea>
+          <div class="voice-pod" id="voicePod">
+            <div class="voice-bar">
+              <button type="button" class="btn voice-btn" id="voiceBtn" title="تبدیل گفتار به متن زنده روی استوری">
+                <span class="rec-dot"></span>
+                <svg class="icon mic-ico" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
+                <span id="voiceBtnLabel">تایپ صوتی (ویس)</span>
+              </button>
+              <select id="voiceLang" class="voice-lang" title="زبان تشخیص گفتار">
+                <option value="fa-IR">فارسی</option>
+                <option value="en-US">English</option>
+              </select>
+            </div>
+            <div class="voice-eq-wrap">
+              <canvas id="voiceEqCanvas" width="280" height="36"></canvas>
+            </div>
+            <div class="voice-status" id="voiceStatus">
+              <span id="voiceStatusText">آماده شنیدن صدای شما...</span>
+              <button type="button" class="voice-demo-btn" id="voiceDemoBtn" title="نمایش نمونه تایپ صوتی زنده">تست زنده</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" data-mgroup="typo-char">
+          <div class="card-title"><span class="card-title-left">تنظیمات متن (Character)</span></div>
+          <div class="row">
+            <label class="field">فونت
+              <select id="fontSelect"><option value="Vazirmatn">Vazirmatn (وزیرمتن)</option><option value="Lalezar">Lalezar (لاله‌زار)</option><option value="Rubik">Rubik (روبیک)</option><option value="Modam ExtraBold">Modam ExtraBold (مدام ضخیم)</option><option value="Modam Medium">Modam Medium (مدام متوسط)</option><option value="Tahoma">Tahoma</option></select>
+            </label>
+            <label class="field">وزن فونت
+              <select id="weightSelect">
+                <option value="400">معمولی (400)</option>
+                <option value="600">نیمه‌ضخیم (600)</option>
+                <option value="800" selected="">ضخیم (800)</option>
+                <option value="900">فوق‌ضخیم (900)</option>
+              </select>
+            </label>
+          </div>
+          <div class="row">
+            <label class="field"><span class="field-head"><span>اندازه</span><input type="number" class="num-in" id="sizeVal" min="12" max="320" step="1" value="76"></span>
+              <input type="range" id="sizeRange" min="20" max="180" value="76">
+            </label>
+            <label class="field"><span class="field-head"><span>فاصله خطوط</span><input type="number" class="num-in" id="lhVal" min="0.6" max="3.5" step="0.05" value="1.32"></span>
+              <input type="range" id="lhRange" min="0.8" max="2.2" step="0.05" value="1.32">
+            </label>
+          </div>
+          <div class="row">
+            <label class="field"><span class="field-head"><span>چرخش (°)</span><input type="number" class="num-in" id="rotVal" min="-180" max="180" step="1" value="0"></span>
+              <input type="range" id="rotRange" min="-45" max="45" value="0">
+            </label>
+            <label class="field"><span class="field-head"><span>شفافیت (%)</span><input type="number" class="num-in" id="textOpVal" min="0" max="100" step="1" value="100"></span>
+              <input type="range" id="textOpRange" min="0" max="100" value="100">
+            </label>
+          </div>
+        </div>
+
+        <div class="card" data-mgroup="typo-para">
+          <div class="card-title"><span class="card-title-left">پاراگراف و ترازبندی</span></div>
+          <div class="row">
+            <button class="btn" data-align="right">راست‌چین</button>
+            <button class="btn active" data-align="center">وسط‌چین</button>
+            <button class="btn" data-align="left">چپ‌چین</button>
+          </div>
+          <div class="row">
+            <button class="btn" id="centerXBtn">وسط افقی</button>
+            <button class="btn" id="centerYBtn">وسط عمودی</button>
+            <button class="btn" id="resetWidthBtn" title="بازگردانی عرض خودکار متن">عرض خودکار</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: COLOR & EFFECTS -->
+      <div class="tab-pane" id="tab-color">
+        <div class="card" data-mgroup="typo-color">
+          <div class="card-title">
+            <span class="card-title-left">رنگ متن (Fill)</span>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <label class="switch" title="روشن یا خاموش کردن رنگ داخلی متن (No Fill)">
+                <span>فیل</span>
+                <input type="checkbox" id="useFill" checked="">
+              </label>
+              <label class="switch">
+                <span>گرادیانت</span>
+                <input type="checkbox" id="useGrad">
+              </label>
+            </div>
+          </div>
+          <div class="hint">برای تغییر رنگ یک کلمه، دو بار روی متن صفحه کلیک کنید و کلمه را انتخاب نمایید.</div>
+          <div class="row">
+            <label class="field">رنگ متن یا کلمه انتخاب‌شده
+              <input type="color" id="col1" value="#ffffff">
+            </label>
+          </div>
+          <div class="swatches" id="colorSwatches"><div class="swatch" style="background: rgb(255, 255, 255);"></div><div class="swatch" style="background: rgb(0, 0, 0);"></div><div class="swatch" style="background: rgb(0, 245, 155);"></div><div class="swatch" style="background: rgb(16, 185, 129);"></div><div class="swatch" style="background: rgb(74, 222, 128);"></div><div class="swatch" style="background: rgb(250, 204, 21);"></div><div class="swatch" style="background: rgb(249, 115, 22);"></div><div class="swatch" style="background: rgb(239, 68, 68);"></div><div class="swatch" style="background: rgb(236, 72, 153);"></div><div class="swatch" style="background: rgb(168, 85, 247);"></div><div class="swatch" style="background: rgb(59, 130, 246);"></div><div class="swatch" style="background: rgb(34, 211, 238);"></div><div class="swatch" style="background: rgb(253, 224, 71);"></div><div class="swatch" style="background: rgb(187, 247, 208);"></div><div class="swatch" style="background: rgb(203, 213, 225);"></div><div class="swatch" style="background: rgb(51, 65, 85);"></div></div>
+
+          <div class="grad-editor" id="gradEditor" style="display:none;">
+            <label class="field">پریست‌های گرادیانت
+              <div class="grad-presets" id="gradPresets"><div class="grad-chip" style="background: linear-gradient(135deg, rgb(255, 255, 255) 0%, rgb(0, 245, 155) 100%);"></div><div class="grad-chip" style="background: linear-gradient(135deg, rgb(253, 224, 71) 0%, rgb(249, 115, 22) 100%);"></div><div class="grad-chip" style="background: linear-gradient(135deg, rgb(34, 211, 238) 0%, rgb(59, 130, 246) 100%);"></div><div class="grad-chip" style="background: linear-gradient(135deg, rgb(244, 114, 182) 0%, rgb(168, 85, 247) 100%);"></div><div class="grad-chip" style="background: linear-gradient(135deg, rgb(255, 255, 255) 0%, rgb(148, 163, 184) 50%, rgb(226, 232, 240) 100%);"></div><div class="grad-chip" style="background: linear-gradient(135deg, rgb(251, 113, 133) 0%, rgb(250, 204, 21) 50%, rgb(74, 222, 128) 100%);"></div></div>
+            </label>
+            <div class="grad-bar-wrap" id="gradBar" title="کلیک روی نوار = افزودن استاپ جدید" style="background: linear-gradient(90deg, rgb(255, 255, 255) 0%, rgb(0, 245, 155) 100%);"><div class="grad-stop active" style="left: 0%; background: rgb(255, 255, 255);"></div><div class="grad-stop" style="left: 100%; background: rgb(0, 245, 155);"></div></div>
+            <div class="row">
+              <label class="field">رنگ استاپ انتخابی
+                <input type="color" id="stopColor" value="#00f59b">
+              </label>
+              <label class="field"><span class="field-head"><span>مکان استاپ (%)</span><input type="number" class="num-in" id="stopPosVal" min="0" max="100" step="1" value="100"></span>
+                <input type="range" id="stopPos" min="0" max="100" value="100">
+              </label>
+            </div>
+            <label class="field"><span class="field-head"><span>زاویه گرادیانت (°)</span><input type="number" class="num-in" id="gradAngleVal" min="0" max="360" step="1" value="135"></span>
+              <input type="range" id="gradAngle" min="0" max="360" value="135">
+            </label>
+            <div class="row">
+              <button class="btn" id="addStopBtn">+ استاپ جدید</button>
+              <button class="btn btn-danger" id="delStopBtn">حذف استاپ</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" data-mgroup="typo-fx">
+          <div class="card-title"><span class="card-title-left">افکت‌های متن (روشن / خاموش و شفافیت)</span></div>
+
+          <div class="fx-group">
+            <div class="fx-head">
+              <span>خط دور متن (Stroke)</span>
+              <label class="switch"><input type="checkbox" id="useStroke" checked=""></label>
+            </div>
+            <div class="fx-body" id="strokeBody">
+              <div class="row">
+                <label class="field"><span class="field-head"><span>ضخامت</span><input type="number" class="num-in" id="strokeVal" min="0" max="60" step="1" value="6"></span>
+                  <input type="range" id="strokeW" min="0" max="24" value="6">
+                </label>
+                <label class="field">رنگ
+                  <input type="color" id="strokeCol" value="#050a07">
+                </label>
+              </div>
+              <label class="field"><span class="field-head"><span>شفافیت استروک (%)</span><input type="number" class="num-in" id="strokeOpVal" min="0" max="100" step="1" value="100"></span>
+                <input type="range" id="strokeOp" min="0" max="100" value="100">
+              </label>
+            </div>
+          </div>
+
+          <div class="fx-group">
+            <div class="fx-head">
+              <span>سایه / درخشش (Shadow)</span>
+              <label class="switch"><input type="checkbox" id="useShadow" checked=""></label>
+            </div>
+            <div class="fx-body" id="shadowBody">
+              <div class="row">
+                <label class="field"><span class="field-head"><span>پخش نور</span><input type="number" class="num-in" id="shadowVal" min="0" max="120" step="1" value="18"></span>
+                  <input type="range" id="shadowBlur" min="0" max="50" value="18">
+                </label>
+                <label class="field">رنگ
+                  <input type="color" id="shadowCol" value="#000000">
+                </label>
+              </div>
+              <label class="field"><span class="field-head"><span>شفافیت سایه (%)</span><input type="number" class="num-in" id="shadowOpVal" min="0" max="100" step="1" value="100"></span>
+                <input type="range" id="shadowOp" min="0" max="100" value="100">
+              </label>
+            </div>
+          </div>
+
+          <div class="fx-group">
+            <div class="fx-head">
+              <span>عمق سه‌بعدی (3D Depth)</span>
+              <label class="switch"><input type="checkbox" id="useDepth3d"></label>
+            </div>
+            <div class="fx-body off" id="depth3dBody">
+              <div class="row">
+                <label class="field"><span class="field-head"><span>میزان عمق</span><input type="number" class="num-in" id="depth3dVal" min="0" max="20" step="1" value="0"></span>
+                  <input type="range" id="depth3d" min="0" max="18" value="0">
+                </label>
+                <label class="field">رنگ
+                  <input type="color" id="depth3dCol" value="#047857">
+                </label>
+              </div>
+              <label class="field"><span class="field-head"><span>شفافیت عمق 3D (%)</span><input type="number" class="num-in" id="depth3dOpVal" min="0" max="100" step="1" value="100"></span>
+                <input type="range" id="depth3dOp" min="0" max="100" value="100">
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: BOX & QUICK PRESETS -->
+      <div class="tab-pane" id="tab-box">
+        <div class="card" data-mgroup="box-shape">
+          <div class="card-title">
+            <span class="card-title-left">کادر / شیپ و لاین دور کادر</span>
+            <label class="switch">
+              <span>فعال</span>
+              <input type="checkbox" id="useBox">
+            </label>
+          </div>
+
+          <div class="fx-body off" id="boxMainBody">
+            <div class="fx-group">
+              <div class="fx-head">
+                <span>رنگ داخل شیپ (Fill)</span>
+                <label class="switch"><input type="checkbox" id="useBoxFill" checked=""></label>
+              </div>
+              <div class="fx-body" id="boxFillBody">
+                <div class="row">
+                  <label class="field">رنگ شیپ
+                    <input type="color" id="boxCol" value="#111f17">
+                  </label>
+                  <label class="field"><span class="field-head"><span>شفافیت شیپ (%)</span><input type="number" class="num-in" id="boxOpVal" min="0" max="100" step="1" value="85"></span>
+                    <input type="range" id="boxOp" min="0" max="100" value="85">
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="fx-group">
+              <div class="fx-head"><span>اندازه و شکل کادر</span></div>
+              <div class="row">
+                <label class="field"><span class="field-head"><span>اندازه شیپ (%)</span><input type="number" class="num-in" id="boxSizeVal" min="60" max="220" step="2" value="100"></span>
+                  <input type="range" id="boxSize" min="60" max="220" step="2" value="100">
+                </label>
+                <label class="field"><span class="field-head"><span>گردی</span><input type="number" class="num-in" id="boxRadVal" min="0" max="200" step="1" value="24"></span>
+                  <input type="range" id="boxRad" min="0" max="80" value="24">
+                </label>
+              </div>
+              <div class="row">
+                <label class="field"><span class="field-head"><span>پدینگ X</span><input type="number" class="num-in" id="boxPadXVal" min="0" max="200" step="1" value="34"></span>
+                  <input type="range" id="boxPadX" min="8" max="100" value="34">
+                </label>
+                <label class="field"><span class="field-head"><span>پدینگ Y</span><input type="number" class="num-in" id="boxPadYVal" min="0" max="150" step="1" value="18"></span>
+                  <input type="range" id="boxPadY" min="4" max="70" value="18">
+                </label>
+              </div>
+            </div>
+
+            <div class="fx-group">
+              <div class="fx-head">
+                <span>لاین دور کادر (Border)</span>
+                <label class="switch"><input type="checkbox" id="useBoxBorder" checked=""></label>
+              </div>
+              <div class="fx-body" id="boxBorderBody">
+                <div class="row">
+                  <label class="field"><span class="field-head"><span>ضخامت لاین</span><input type="number" class="num-in" id="boxBWVal" min="0" max="40" step="1" value="2"></span>
+                    <input type="range" id="boxBW" min="0" max="20" value="2">
+                  </label>
+                  <label class="field">رنگ لاین
+                    <input type="color" id="boxBCol" value="#00f59b">
+                  </label>
+                </div>
+                <label class="field"><span class="field-head"><span>شفافیت لاین (%)</span><input type="number" class="num-in" id="boxBOpVal" min="0" max="100" step="1" value="100"></span>
+                  <input type="range" id="boxBOp" min="0" max="100" value="100">
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" data-mgroup="box-presets">
+          <div class="card-title"><span class="card-title-left">استایل‌های آماده (یک‌کلیکی)</span></div>
+          <div class="presets-grid" id="stylePresetsGrid"><button class="preset-card" type="button"><span class="preset-preview" style="color:#ffffff;text-shadow:0 2px 0 #047857,0 4px 0 #064e3b,0 8px 14px rgba(0,0,0,0.9);">تیتر 3D</span><span class="preset-name">تایپوگرافی سه‌بعدی</span></button><button class="preset-card" type="button"><span class="preset-preview" style="color:#00f59b;background:rgba(8,24,16,0.9);border:1.5px solid #00f59b;">تیتر نئون</span><span class="preset-name">نئون استودیو</span></button><button class="preset-card" type="button"><span class="preset-preview" style="color:#09090b;background:#facc15;">تیتر پانچ</span><span class="preset-name">پانچ زرد ریلز</span></button><button class="preset-card" type="button"><span class="preset-preview" style="color:#ffffff;background:#e11d48;">خبر فوری</span><span class="preset-name">تیتر خبری قرمز</span></button><button class="preset-card" type="button"><span class="preset-preview" style="color:#ffffff;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.3);">مینیمال تیره</span><span class="preset-name">کپسول شیشه‌ای</span></button><button class="preset-card" type="button"><span class="preset-preview" style="color:#ffffff;text-shadow:0 3px 10px rgba(0,0,0,0.9);">متن تمیز</span><span class="preset-name">ساده با سایه نرم</span></button></div>
+        </div>
+      </div>
+
+      <!-- TAB 4: FULL TEMPLATES GALLERY -->
+      <div class="tab-pane" id="tab-templates">
+        <div class="card" data-mgroup="tpl-all">
+          <div class="card-title">
+            <span class="card-title-left">قالب‌های آماده چندلایه</span>
+            <span style="font-size:10.5px;color:var(--muted);">کاملاً قابل ویرایش</span>
+          </div>
+          <div class="tpl-filters" id="tplFilters">
+            <button type="button" class="tpl-filter-btn active" data-cat="all">همه</button>
+            <button type="button" class="tpl-filter-btn" data-cat="3d">سه‌بعدی</button>
+            <button type="button" class="tpl-filter-btn" data-cat="neon">نئونی</button>
+            <button type="button" class="tpl-filter-btn" data-cat="flat">فلت</button>
+            <button type="button" class="tpl-filter-btn" data-cat="editorial">لاکچری / ادیتوریال</button>
+          </div>
+          <div class="tpl-grid" id="templatesGrid"><button type="button" class="tpl-card">
+      <div class="tpl-thumb" style="background:linear-gradient(160deg, #2e1065, #090514);">
+        <span class="tpl-badge">3D</span>
+        <span class="tpl-mini-tag" style="background:#a855f7;color:#fff;">ویژه ریلز</span>
+        <div class="tpl-mini-title" style="color:#fff;text-shadow:0 2px 0 #7e22ce,0 4px 0 #4c1d95;">ایده تو رو بساز</div>
+        <div class="tpl-mini-sub" style="color:#d8b4fe;">طراحی حرفه‌ای در چند ثانیه</div>
+      </div>
+      <div class="tpl-meta">
+        <span class="tpl-name">سه‌بعدی بنفش</span>
+        <span class="tpl-layers-tag">3 لایه</span>
+      </div></button><button type="button" class="tpl-card">
+      <div class="tpl-thumb" style="background:linear-gradient(160deg, #1a0b2e, #051525);">
+        <span class="tpl-badge">نئون</span>
+        <span class="tpl-mini-tag" style="background:transparent;color:#22d3ee;border:1px solid #22d3ee;">CYBER DROP</span>
+        <div class="tpl-mini-title" style="background:linear-gradient(135deg,#22d3ee,#f472b6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">آینده اینجاست</div>
+        <div class="tpl-mini-sub" style="color:#f9a8d4;">استایل نئون دو‌رنگ</div>
+      </div>
+      <div class="tpl-meta">
+        <span class="tpl-name">نئون سایبرپانک</span>
+        <span class="tpl-layers-tag">3 لایه</span>
+      </div></button><button type="button" class="tpl-card">
+      <div class="tpl-thumb" style="background:linear-gradient(160deg, #dc2626, #991b1b);">
+        <span class="tpl-badge">فلت</span>
+        <span class="tpl-mini-tag" style="background:#09090b;color:#fff;">تیتر داغ</span>
+        <div class="tpl-mini-title" style="color:#fff;">طراحی بدون مرز</div>
+        <div class="tpl-mini-sub" style="color:#fecaca;">مینیمال و پرانرژی</div>
+      </div>
+      <div class="tpl-meta">
+        <span class="tpl-name">فلت سوئیسی قرمز</span>
+        <span class="tpl-layers-tag">3 لایه</span>
+      </div></button><button type="button" class="tpl-card">
+      <div class="tpl-thumb" style="background:linear-gradient(160deg, #1c1813, #070605);">
+        <span class="tpl-badge">لاکچری</span>
+        <span class="tpl-mini-tag" style="background:transparent;color:#fde047;border:1px solid #d97706;">LIMITED</span>
+        <div class="tpl-mini-title" style="background:linear-gradient(135deg,#fef08a,#d97706,#fde047);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">کالکشن ویژه</div>
+        <div class="tpl-mini-sub" style="color:#d6d3d1;">تجربه‌ای متفاوت و خاص</div>
+      </div>
+      <div class="tpl-meta">
+        <span class="tpl-name">لاکچری طلایی</span>
+        <span class="tpl-layers-tag">3 لایه</span>
+      </div></button><button type="button" class="tpl-card">
+      <div class="tpl-thumb" style="background:linear-gradient(160deg, #7c2d12, #1a0905);">
+        <span class="tpl-badge">3D</span>
+        <span class="tpl-mini-tag" style="background:#f97316;color:#1a0905;">انگیزشی</span>
+        <div class="tpl-mini-title" style="color:#fef08a;text-shadow:0 2px 0 #c2410c,0 4px 0 #7c2d12;">شروع قدرتمند</div>
+        <div class="tpl-mini-sub" style="color:#fed7aa;">هر روز یک قدم جلوتر</div>
+      </div>
+      <div class="tpl-meta">
+        <span class="tpl-name">سه‌بعدی غروب</span>
+        <span class="tpl-layers-tag">3 لایه</span>
+      </div></button><button type="button" class="tpl-card">
+      <div class="tpl-thumb" style="background:linear-gradient(160deg, #1d4ed8, #0f172a);">
+        <span class="tpl-badge">فلت</span>
+        <span class="tpl-mini-tag" style="background:#facc15;color:#09090b;">۳ راز مهم</span>
+        <div class="tpl-mini-title" style="color:#fff;">رشد سریع پیج</div>
+        <div class="tpl-mini-sub" style="color:#bfdbfe;">آموزش کوتاه و کاربردی</div>
+      </div>
+      <div class="tpl-meta">
+        <span class="tpl-name">پاپ‌آرت آبی و زرد</span>
+        <span class="tpl-layers-tag">3 لایه</span>
+      </div></button><button type="button" class="tpl-card">
+      <div class="tpl-thumb" style="background:linear-gradient(160deg, #082f49, #020617);">
+        <span class="tpl-badge">نئون</span>
+        <span class="tpl-mini-tag" style="background:rgba(56,189,248,0.2);color:#7dd3fc;border:1px solid #38bdf8;">آموزش سریع</span>
+        <div class="tpl-mini-title" style="color:#e0f2fe;text-shadow:0 0 12px #38bdf8;">ترفند حرفه‌ای</div>
+        <div class="tpl-mini-sub" style="color:#7dd3fc;">در کمتر از ۱ دقیقه</div>
+      </div>
+      <div class="tpl-meta">
+        <span class="tpl-name">نئون یخی آبی</span>
+        <span class="tpl-layers-tag">3 لایه</span>
+      </div></button><button type="button" class="tpl-card">
+      <div class="tpl-thumb" style="background:linear-gradient(160deg, #f5efe6, #e6d9c5);">
+        <span class="tpl-badge">ادیتوریال</span>
+        <span class="tpl-mini-tag" style="background:#b45309;color:#fff;">نکته روز</span>
+        <div class="tpl-mini-title" style="color:#1c1917;">سادگی یعنی زیبایی</div>
+        <div class="tpl-mini-sub" style="color:#57534e;">سبک مینیمال و آرامش‌بخش</div>
+      </div>
+      <div class="tpl-meta">
+        <span class="tpl-name">مینیمال کرم مجله‌ای</span>
+        <span class="tpl-layers-tag">3 لایه</span>
+      </div></button></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CENTER STAGE -->
+    <main class="stage-wrap" id="dropZone">
+      <div class="canvas-frame" id="canvasFrame">
+        <canvas id="bgCanvas" width="1080" height="1920"></canvas>
+        <div class="text-overlay" id="textOverlay" style="width: 1080px; height: 1920px; transform: scale(0.131768);"><div class="text-wrap active editing" data-id="1" style="display: block; left: 540px; top: 860px; width: max-content; transform: translate(-50%, -50%) rotate(0deg); padding: 0px;"><div class="text-box-bg" style="display: none;"></div><div class="text-content" contenteditable="true" style="font-family: Vazirmatn, Vazirmatn, Tahoma, sans-serif; font-size: 76px; font-weight: 800; line-height: 1.32; text-align: center; opacity: 1; -webkit-text-stroke: 6px rgb(5, 10, 7); paint-order: stroke; text-shadow: rgb(0, 0, 0) 0px 4px 18px; background-image: none; background-clip: border-box; -webkit-text-fill-color: unset; color: rgb(255, 255, 255);">منتظر یک بمب خفن باشید💣🔥</div><div class="resize-handle rh-l"></div><div class="resize-handle rh-r"></div><div class="resize-handle rh-bl"></div><div class="resize-handle rh-br"></div></div></div>
+        <div class="snap-line v" id="snapV"></div>
+        <div class="snap-line h" id="snapH"></div>
+        <div class="safe-layer" id="safeStory">
+          <div class="safe-story-top"></div>
+          <div class="safe-story-bottom"></div>
+        </div>
+        <div class="safe-layer" id="safeReels">
+          <div class="safe-reels-bottom"></div>
+          <div class="safe-reels-right"></div>
+          <div class="safe-feed-crop"></div>
+        </div>
+        <div class="safe-layer" id="safeThirds">
+          <div class="safe-thirds"></div>
+        </div>
+      </div>
+
+      <div class="mobile-size-pill" id="mobileSizePill" title="تغییر سریع اندازه متن (یا با دو انگشت روی صفحه بزرگ/کوچک کنید)">
+        <button type="button" class="m-size-btn" id="mSizeMinus" aria-label="کوچک کردن متن">A−</button>
+        <span class="m-size-label" id="mSizeLabel">76 px</span>
+        <button type="button" class="m-size-btn" id="mSizePlus" aria-label="بزرگ کردن متن">A+</button>
+      </div>
+      <div class="stage-footer">
+        <span class="stage-pill" id="stageDimPill">1080 × 1920 • 9:16</span>
+        <span>دبل‌کلیک روی متن برای ویرایش و رنگ‌بندی کلمه‌ای • فایل عکس یا فونت را اینجا رها کنید</span>
+      </div>
+    </main>
+
+    <!-- RIGHT PANEL -->
+    <aside class="panel right-pane">
+      <div class="mobile-drawer-head">
+        <span class="m-drawer-title" id="mDrawerTitleRight">بوم و لایه</span>
+        <button type="button" class="m-drawer-close" data-close-drawer="">بستن ⌄</button>
+      </div>
+      <div class="card mobile-quick-tools" data-mgroup="canvas-tools" style="display:none;">
+        <button type="button" class="btn" id="mBgFileBtn">عکس پس‌زمینه</button>
+        <button type="button" class="btn" id="mFontFileBtn">افزودن فونت</button>
+        <button type="button" class="btn" id="mCheckerBtn">پس‌زمینه شفاف</button>
+        <button type="button" class="btn" id="mCleanBtn">پیش‌نمایش تمیز</button>
+        <button type="button" class="btn" id="mExportBgBtn" style="grid-column:span 2;">خروجی PNG با پس‌زمینه</button>
+      </div>
+      <div class="card" data-mgroup="canvas-tools">
+        <div class="card-title"><span class="card-title-left">ابعاد و گریدهای امن</span></div>
+        <label class="field">فرمت خروجی
+          <select id="formatSelect">
+            <option value="story">استوری / ریلز (9:16 — 1080×1920)</option>
+            <option value="post45">پست پرتره (4:5 — 1080×1350)</option>
+            <option value="post11">پست مربعی (1:1 — 1080×1080)</option>
+          </select>
+        </label>
+        <div class="grid-btns">
+          <button class="btn" data-grid="safeStory">امن استوری</button>
+          <button class="btn" data-grid="safeReels">امن ریلز + فید</button>
+          <button class="btn" data-grid="safeThirds">گرید یک‌سوم</button>
+          <button class="btn" id="clearGridsBtn">خاموش کردن</button>
+        </div>
+      </div>
+
+      <div class="card" data-mgroup="canvas-layers">
+        <div class="card-title">
+          <span class="card-title-left">لایه‌ها (Layers)</span>
+          <span style="font-size:11px;color:var(--muted);" id="layerCount">1 لایه</span>
+        </div>
+        <div id="layersList" style="display:flex;flex-direction:column;gap:6px;"><div class="layer-item active">
+      <span class="layer-text">1. منتظر یک بمب خفن باشید💣🔥</span>
+      <div style="display:flex;align-items:center;gap:5px;">
+        <span style="color:var(--muted);font-size:10px;direction:ltr;">76px</span>
+        <button class="layer-vis " title="نمایش/مخفی"><svg class="icon" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+      </div></div></div>
+        <div class="row">
+          <button class="btn" id="moveUpBtn" title="انتقال به بالا">بالا</button>
+          <button class="btn" id="moveDownBtn" title="انتقال به پایین">پایین</button>
+          <button class="btn" id="dupLayerBtn" title="کپی لایه (Ctrl+D)">کپی</button>
+          <button class="btn btn-danger" id="delLayerBtn" title="حذف لایه">حذف</button>
+        </div>
+      </div>
+
+      <div class="card" data-mgroup="canvas-tools">
+        <div class="card-title"><span class="card-title-left">پس‌زمینه پیش‌نمایش</span></div>
+        <div class="row">
+          <label class="field">رنگ بالا
+            <input type="color" id="bgCol1" value="#0a1510">
+          </label>
+          <label class="field">رنگ پایین
+            <input type="color" id="bgCol2" value="#040806">
+          </label>
+        </div>
+        <label class="field"><span class="field-head"><span>بزرگ‌نمایی عکس (%)</span><input type="number" class="num-in" id="bgScaleVal" min="10" max="400" step="1" value="100"></span>
+          <input type="range" id="bgScale" min="50" max="200" value="100">
+        </label>
+        <button class="btn btn-danger" id="clearBgImgBtn">حذف عکس پس‌زمینه</button>
+      </div>
+    </aside>
+
+    <!-- MOBILE BOTTOM 4-TAB NAVIGATION -->
+    <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="بخش‌های اصلی">
+      <button type="button" class="m-nav-btn active" data-mtab="typo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg>
+        <span>تایپوگرافی</span>
+      </button>
+      <button type="button" class="m-nav-btn" data-mtab="box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="18" height="18" rx="4"></rect><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+        <span>کادر و استایل</span>
+      </button>
+      <button type="button" class="m-nav-btn" data-mtab="templates">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>
+        <span>قالب‌ها</span>
+      </button>
+      <button type="button" class="m-nav-btn" data-mtab="canvas">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+        <span>بوم و لایه</span>
+      </button>
+    </nav>
+  </div>
+</div>
+
+<!-- SHORTCUTS MODAL -->
+<div class="modal-backdrop" id="shortcutsModal">
+  <div class="modal-card">
+    <div class="card-title">
+      <span class="card-title-left">کلیدهای میانبر استودیو</span>
+      <button class="btn btn-icon" id="closeModalBtn" aria-label="بستن">
+        <svg class="icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+    <div>
+      <div class="shortcut-row"><span>بازگشت (Undo)</span><kbd>Ctrl + Z</kbd></div>
+      <div class="shortcut-row"><span>جلو (Redo)</span><kbd>Ctrl + Shift + Z</kbd></div>
+      <div class="shortcut-row"><span>کپی و جای‌گذاری لایه</span><kbd>Ctrl + C / V</kbd></div>
+      <div class="shortcut-row"><span>تکرار سریع لایه</span><kbd>Ctrl + D / J</kbd></div>
+      <div class="shortcut-row"><span>تغییر ترتیب لایه</span><kbd>Ctrl + [ / ]</kbd></div>
+      <div class="shortcut-row"><span>جابه‌جایی دقیق (۱ یا ۱۰ پیکسل)</span><kbd>Arrows / Shift</kbd></div>
+      <div class="shortcut-row"><span>خروج از ویرایش متن</span><kbd>Esc</kbd></div>
+    </div>
+  </div>
+</div>
+
+<!-- MICROPHONE PERMISSION MODAL -->
+<div class="modal-backdrop" id="micPermModal">
+  <div class="modal-card">
+    <div class="mic-perm-icon">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
+    </div>
+    <div class="mic-perm-title">نیاز به دسترسی میکروفون</div>
+    <p class="mic-perm-desc">
+      برای تبدیل گفتار شما به متن زنده روی استوری، برنامه نیاز به اجازه دسترسی به میکروفون دارد. صدای شما ذخیره نمی‌شود و فقط همان لحظه به متن تبدیل می‌شود.
+    </p>
+    <div class="row" style="margin-top:4px;">
+      <button type="button" class="btn btn-primary" id="grantMicBtn">اجازه دسترسی به میکروفون</button>
+      <button type="button" class="btn" id="cancelMicBtn">انصراف</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script>
+const FORMATS = {
+  story:  { w: 1080, h: 1920, ratio: '9 / 16', label: '1080 × 1920 • 9:16' },
+  post45: { w: 1080, h: 1350, ratio: '4 / 5',  label: '1080 × 1350 • 4:5' },
+  post11: { w: 1080, h: 1080, ratio: '1 / 1',  label: '1080 × 1080 • 1:1' }
+};
+let W = 1080, H = 1920;
+
+const PALETTE = [
+  '#ffffff','#000000','#00f59b','#10b981','#4ade80','#facc15','#f97316','#ef4444',
+  '#ec4899','#a855f7','#3b82f6','#22d3ee','#fde047','#bbf7d0','#cbd5e1','#334155'
+];
+
+const GRAD_PRESETS = [
+  [{ pos: 0, color: '#ffffff' }, { pos: 100, color: '#00f59b' }],
+  [{ pos: 0, color: '#fde047' }, { pos: 100, color: '#f97316' }],
+  [{ pos: 0, color: '#22d3ee' }, { pos: 100, color: '#3b82f6' }],
+  [{ pos: 0, color: '#f472b6' }, { pos: 100, color: '#a855f7' }],
+  [{ pos: 0, color: '#ffffff' }, { pos: 50, color: '#94a3b8' }, { pos: 100, color: '#e2e8f0' }],
+  [{ pos: 0, color: '#fb7185' }, { pos: 50, color: '#facc15' }, { pos: 100, color: '#4ade80' }]
+];
+
+const STYLE_PRESETS = [
+  {
+    name: 'تایپوگرافی سه‌بعدی',
+    sample: 'تیتر 3D',
+    sampleStyle: 'color:#ffffff;text-shadow:0 2px 0 #047857,0 4px 0 #064e3b,0 8px 14px rgba(0,0,0,0.9);',
+    apply: {
+      col1: '#ffffff', useGrad: false,
+      strokeW: 4, strokeCol: '#04120a', shadowBlur: 22, shadowCol: '#000000',
+      depth3d: 9, depth3dCol: '#059669',
+      useBox: false, boxCol: '#111f17', boxOpacity: 85, boxRadius: 24, boxPadX: 34, boxPadY: 18,
+      boxBorderW: 0, boxBorderCol: '#00f59b', boxBorderOpacity: 100
+    }
+  },
+  {
+    name: 'نئون استودیو',
+    sample: 'تیتر نئون',
+    sampleStyle: 'color:#00f59b;background:rgba(8,24,16,0.9);border:1.5px solid #00f59b;',
+    apply: {
+      col1: '#ffffff', useGrad: true, gradAngle: 135,
+      gradStops: [{ id: 1, pos: 0, color: '#ffffff' }, { id: 2, pos: 100, color: '#00f59b' }],
+      strokeW: 4, strokeCol: '#04120a', shadowBlur: 24, shadowCol: '#00f59b',
+      depth3d: 0, depth3dCol: '#047857',
+      useBox: true, boxCol: '#081a12', boxOpacity: 82, boxRadius: 24, boxPadX: 38, boxPadY: 20,
+      boxBorderW: 3, boxBorderCol: '#00f59b', boxBorderOpacity: 90
+    }
+  },
+  {
+    name: 'پانچ زرد ریلز',
+    sample: 'تیتر پانچ',
+    sampleStyle: 'color:#09090b;background:#facc15;',
+    apply: {
+      col1: '#09090b', useGrad: false,
+      strokeW: 0, strokeCol: '#000000', shadowBlur: 0, shadowCol: '#000000',
+      depth3d: 0, depth3dCol: '#000000',
+      useBox: true, boxCol: '#facc15', boxOpacity: 100, boxRadius: 22, boxPadX: 36, boxPadY: 16,
+      boxBorderW: 0, boxBorderCol: '#ffffff', boxBorderOpacity: 0
+    }
+  },
+  {
+    name: 'تیتر خبری قرمز',
+    sample: 'خبر فوری',
+    sampleStyle: 'color:#ffffff;background:#e11d48;',
+    apply: {
+      col1: '#ffffff', useGrad: false,
+      strokeW: 0, strokeCol: '#000000', shadowBlur: 12, shadowCol: '#000000',
+      depth3d: 0, depth3dCol: '#000000',
+      useBox: true, boxCol: '#e11d48', boxOpacity: 96, boxRadius: 16, boxPadX: 36, boxPadY: 16,
+      boxBorderW: 2, boxBorderCol: '#fda4af', boxBorderOpacity: 50
+    }
+  },
+  {
+    name: 'کپسول شیشه‌ای',
+    sample: 'مینیمال تیره',
+    sampleStyle: 'color:#ffffff;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.3);',
+    apply: {
+      col1: '#ffffff', useGrad: false,
+      strokeW: 0, strokeCol: '#000000', shadowBlur: 12, shadowCol: '#000000',
+      depth3d: 0, depth3dCol: '#000000',
+      useBox: true, boxCol: '#0f172a', boxOpacity: 62, boxRadius: 48, boxPadX: 44, boxPadY: 18,
+      boxBorderW: 2, boxBorderCol: '#ffffff', boxBorderOpacity: 35
+    }
+  },
+  {
+    name: 'ساده با سایه نرم',
+    sample: 'متن تمیز',
+    sampleStyle: 'color:#ffffff;text-shadow:0 3px 10px rgba(0,0,0,0.9);',
+    apply: {
+      col1: '#ffffff', useGrad: false,
+      strokeW: 5, strokeCol: '#050807', shadowBlur: 26, shadowCol: '#000000',
+      depth3d: 0, depth3dCol: '#000000',
+      useBox: false, boxCol: '#111f17', boxOpacity: 85, boxRadius: 24, boxPadX: 34, boxPadY: 18,
+      boxBorderW: 0, boxBorderCol: '#00f59b', boxBorderOpacity: 100
+    }
+  }
+];
+
+let fonts = [
+  { name: 'Vazirmatn (وزیرمتن)', family: 'Vazirmatn' },
+  { name: 'Lalezar (لاله‌زار)', family: 'Lalezar' },
+  { name: 'Rubik (روبیک)', family: 'Rubik' },
+  { name: 'Modam ExtraBold (مدام ضخیم)', family: 'Modam ExtraBold' },
+  { name: 'Modam Medium (مدام متوسط)', family: 'Modam Medium' },
+  { name: 'Tahoma', family: 'Tahoma' }
+];
+let bgImage = null;
+let layers = [
+  {
+    id: 1,
+    visible: true,
+    html: 'متن خودت را <span style="color:#00f59b">اینجا</span> بنویس',
+    x: 540, y: 860,
+    font: 'Vazirmatn',
+    weight: '800',
+    size: 76, lineHeight: 1.32, rot: 0, align: 'center',
+    boxW: null,
+    textOpacity: 100,
+    col1: '#ffffff',
+    useGrad: false,
+    gradAngle: 135,
+    gradStops: [
+      { id: 1, pos: 0, color: '#ffffff' },
+      { id: 2, pos: 100, color: '#00f59b' }
+    ],
+    useFill: true,
+    useStroke: true, strokeW: 6, strokeCol: '#050a07', strokeOp: 100,
+    useShadow: true, shadowBlur: 18, shadowCol: '#000000', shadowOp: 100,
+    useDepth3d: false, depth3d: 0, depth3dCol: '#047857', depth3dOp: 100,
+    useBox: false, useBoxFill: true, useBoxBorder: true, boxSize: 100,
+    boxCol: '#111f17', boxOpacity: 85,
+    boxRadius: 24, boxPadX: 34, boxPadY: 18,
+    boxBorderW: 2, boxBorderCol: '#00f59b', boxBorderOpacity: 100
+  }
+];
+let activeId = 1;
+let activeStopId = 1;
+let editingId = null;
+let savedRange = null;
+let dragState = null;
+let stopDrag = null;
+let copiedLayer = null;
+let historyStack = [];
+let historyIndex = -1;
+
+const $ = id => document.getElementById(id);
+const bgCanvas = $('bgCanvas');
+const bgCtx = bgCanvas.getContext('2d');
+const overlay = $('textOverlay');
+const frameEl = $('canvasFrame');
+
+function showToast(msg, isError = false) {
+  const wrap = $('toastWrap');
+  const el = document.createElement('div');
+  el.className = 'toast' + (isError ? ' error' : '');
+  el.textContent = msg;
+  wrap.appendChild(el);
+  setTimeout(() => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(6px)';
+    el.style.transition = '.2s ease';
+    setTimeout(() => el.remove(), 220);
+  }, 2400);
+}
+
+function updateUndoRedoButtons() {
+  $('undoBtn').disabled = historyIndex <= 0;
+  $('redoBtn').disabled = historyIndex >= historyStack.length - 1;
+}
+
+function pushHistory() {
+  const snap = JSON.stringify({ layers, activeId });
+  if (historyIndex >= 0 && historyStack[historyIndex] === snap) return;
+  historyStack = historyStack.slice(0, historyIndex + 1);
+  historyStack.push(snap);
+  if (historyStack.length > 50) historyStack.shift();
+  historyIndex = historyStack.length - 1;
+  updateUndoRedoButtons();
+}
+
+let historyTimer = null;
+function scheduleHistory() {
+  clearTimeout(historyTimer);
+  historyTimer = setTimeout(pushHistory, 250);
+}
+
+function undo() {
+  if (historyIndex <= 0) return;
+  historyIndex--;
+  const s = JSON.parse(historyStack[historyIndex]);
+  layers = s.layers; activeId = s.activeId; editingId = null;
+  hideInlineBar(); syncUI(); renderOverlay(); updateUndoRedoButtons();
+}
+
+function redo() {
+  if (historyIndex >= historyStack.length - 1) return;
+  historyIndex++;
+  const s = JSON.parse(historyStack[historyIndex]);
+  layers = s.layers; activeId = s.activeId; editingId = null;
+  hideInlineBar(); syncUI(); renderOverlay(); updateUndoRedoButtons();
+}
+
+$('undoBtn').addEventListener('click', undo);
+$('redoBtn').addEventListener('click', redo);
+
+// Hero -> Studio navigation
+function enterStudio() {
+  $('heroScreen').classList.add('hidden');
+  $('studioApp').classList.add('entered');
+  setTimeout(updateOverlayScale, 60);
+}
+$('enterStudioBtn').addEventListener('click', enterStudio);
+$('heroCardBtn').addEventListener('click', enterStudio);
+$('backHeroBtn').addEventListener('click', () => {
+  $('studioApp').classList.remove('entered');
+  $('heroScreen').classList.remove('hidden');
+});
+
+// Inspector Tabs
+const workspaceEl = document.querySelector('.workspace');
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    if (btn.dataset.tab === 'mobile-right') {
+      if (workspaceEl) workspaceEl.classList.add('mobile-show-right');
+    } else {
+      if (workspaceEl) workspaceEl.classList.remove('mobile-show-right');
+      const pane = $('tab-' + btn.dataset.tab);
+      if (pane) pane.classList.add('active');
+    }
+    setTimeout(updateOverlayScale, 40);
+  });
+});
+
+// Shortcuts Modal
+$('shortcutsBtn').addEventListener('click', () => $('shortcutsModal').classList.add('show'));
+$('closeModalBtn').addEventListener('click', () => $('shortcutsModal').classList.remove('show'));
+$('shortcutsModal').addEventListener('click', e => {
+  if (e.target === $('shortcutsModal')) $('shortcutsModal').classList.remove('show');
+});
+
+function getActive() { return layers.find(l => l.id === activeId) || layers[0]; }
+
+function plainTextFromHtml(html) {
+  const tmp = document.createElement('div');
+  tmp.innerHTML = html.replace(/<br\s*\/?>/gi, '\n');
+  return tmp.textContent || '';
+}
+
+function escapeHtml(str) {
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
+}
+
+function updateOverlayScale() {
+  const rect = frameEl.getBoundingClientRect();
+  if (!rect.width) return;
+  const s = rect.width / W;
+  overlay.style.width = W + 'px';
+  overlay.style.height = H + 'px';
+  overlay.style.transform = `scale(${s})`;
+}
+window.addEventListener('resize', updateOverlayScale);
+
+function hexToRgba(hex, alphaPct) {
+  const r = parseInt(hex.slice(1,3), 16);
+  const g = parseInt(hex.slice(3,5), 16);
+  const b = parseInt(hex.slice(5,7), 16);
+  return `rgba(${r},${g},${b},${alphaPct/100})`;
+}
+
+function gradCss(l, angleOverride = null) {
+  const sorted = [...l.gradStops].sort((a, b) => a.pos - b.pos);
+  const stops = sorted.map(s => `${s.color} ${s.pos}%`).join(', ');
+  return `linear-gradient(${angleOverride !== null ? angleOverride : l.gradAngle}deg, ${stops})`;
+}
+
+function renderBg() {
+  const g = bgCtx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, $('bgCol1').value);
+  g.addColorStop(1, $('bgCol2').value);
+  bgCtx.fillStyle = g;
+  bgCtx.fillRect(0, 0, W, H);
+  if (bgImage) {
+    const scale = Number($('bgScale').value) / 100;
+    const baseScale = Math.max(W / bgImage.width, H / bgImage.height) * scale;
+    const dw = bgImage.width * baseScale;
+    const dh = bgImage.height * baseScale;
+    bgCtx.drawImage(bgImage, (W - dw) / 2, (H - dh) / 2, dw, dh);
+  }
+}
+
+function buildTextShadow(l) {
+  const parts = [];
+  const depthOn = l.useDepth3d !== undefined ? l.useDepth3d : (Number(l.depth3d) > 0);
+  const d = depthOn ? (Number(l.depth3d) || 0) : 0;
+  const dOp = l.depth3dOp !== undefined ? l.depth3dOp : 100;
+  if (d > 0 && dOp > 0) {
+    const dCol = hexToRgba(l.depth3dCol || '#047857', dOp);
+    for (let i = 1; i <= d; i++) {
+      parts.push(`0 ${i * 1.6}px 0 ${dCol}`);
+    }
+  }
+  const shadowOn = l.useShadow !== undefined ? l.useShadow : (Number(l.shadowBlur) > 0);
+  const sOp = l.shadowOp !== undefined ? l.shadowOp : 100;
+  if (shadowOn && l.shadowBlur > 0 && sOp > 0) {
+    parts.push(`0 ${4 + d * 1.6}px ${l.shadowBlur}px ${hexToRgba(l.shadowCol || '#000000', sOp)}`);
+  }
+  return parts.length ? parts.join(', ') : 'none';
+}
+
+function applyWrapStyle(wrap, bgEl, txtEl, l) {
+  wrap.style.display = l.visible ? 'block' : 'none';
+  wrap.style.left = l.x + 'px';
+  wrap.style.top = l.y + 'px';
+  wrap.style.width = l.boxW ? (l.boxW + 'px') : 'max-content';
+  wrap.classList.toggle('fixed-w', !!l.boxW);
+  wrap.style.transform = `translate(-50%, -50%) rotate(${l.rot}deg)`;
+  const bScale = (l.boxSize !== undefined ? l.boxSize : 100) / 100;
+  const effPadX = Math.round(l.boxPadX * bScale);
+  const effPadY = Math.round(l.boxPadY * bScale);
+  wrap.style.padding = l.useBox ? `${effPadY}px ${effPadX}px` : '0px';
+
+  if (l.useBox) {
+    const bfOn = l.useBoxFill !== undefined ? l.useBoxFill : true;
+    const bbOn = l.useBoxBorder !== undefined ? l.useBoxBorder : (l.boxBorderW > 0);
+    bgEl.style.display = 'block';
+    bgEl.style.background = (bfOn && l.boxOpacity > 0) ? hexToRgba(l.boxCol, l.boxOpacity) : 'transparent';
+    bgEl.style.borderRadius = l.boxRadius + 'px';
+    bgEl.style.border = (bbOn && l.boxBorderW > 0 && l.boxBorderOpacity > 0)
+      ? `${l.boxBorderW}px solid ${hexToRgba(l.boxBorderCol, l.boxBorderOpacity)}`
+      : 'none';
+  } else {
+    bgEl.style.display = 'none';
+  }
+
+  txtEl.style.fontFamily = `"${l.font}", 'Vazirmatn', Tahoma, sans-serif`;
+  txtEl.style.fontSize = l.size + 'px';
+  txtEl.style.fontWeight = l.weight || '800';
+  txtEl.style.lineHeight = l.lineHeight;
+  txtEl.style.textAlign = l.align;
+  txtEl.style.opacity = l.textOpacity / 100;
+  const strokeOn = l.useStroke !== undefined ? l.useStroke : (l.strokeW > 0);
+  const stOp = l.strokeOp !== undefined ? l.strokeOp : 100;
+  txtEl.style.webkitTextStroke = (strokeOn && l.strokeW > 0 && stOp > 0)
+    ? `${l.strokeW}px ${hexToRgba(l.strokeCol || '#000000', stOp)}`
+    : '0px';
+  txtEl.style.paintOrder = 'stroke fill';
+  txtEl.style.textShadow = buildTextShadow(l);
+
+  const fillOn = l.useFill !== undefined ? l.useFill : true;
+  if (!fillOn) {
+    txtEl.style.backgroundImage = 'none';
+    txtEl.style.webkitBackgroundClip = 'border-box';
+    txtEl.style.webkitTextFillColor = 'transparent';
+    txtEl.style.color = 'transparent';
+  } else if (l.useGrad) {
+    txtEl.style.backgroundImage = gradCss(l);
+    txtEl.style.webkitBackgroundClip = 'text';
+    txtEl.style.webkitTextFillColor = 'transparent';
+  } else {
+    txtEl.style.backgroundImage = 'none';
+    txtEl.style.webkitBackgroundClip = 'border-box';
+    txtEl.style.webkitTextFillColor = 'unset';
+    txtEl.style.color = l.col1;
+  }
+}
+
+function renderOverlay() {
+  overlay.innerHTML = '';
+  layers.forEach(l => {
+    const wrap = document.createElement('div');
+    wrap.className = 'text-wrap' + (l.id === activeId ? ' active' : '') + (l.id === editingId ? ' editing' : '');
+    wrap.dataset.id = l.id;
+
+    const bgEl = document.createElement('div');
+    bgEl.className = 'text-box-bg';
+
+    const txtEl = document.createElement('div');
+    txtEl.className = 'text-content';
+    txtEl.innerHTML = l.html;
+    txtEl.contentEditable = (editingId === l.id) ? 'true' : 'false';
+
+    applyWrapStyle(wrap, bgEl, txtEl, l);
+    wrap.appendChild(bgEl);
+    wrap.appendChild(txtEl);
+
+    ['rh-l', 'rh-r', 'rh-bl', 'rh-br'].forEach(cls => {
+      const h = document.createElement('div');
+      h.className = 'resize-handle ' + cls;
+      h.onmousedown = e => {
+        e.stopPropagation();
+        const rect = frameEl.getBoundingClientRect();
+        const scale = rect.width / W;
+        const curW = wrap.getBoundingClientRect().width / scale;
+        dragState = {
+          mode: cls.length === 4 ? 'width' : 'scale',
+          side: cls.endsWith('l') ? -1 : 1,
+          id: l.id,
+          startX: e.clientX,
+          startY: e.clientY,
+          origW: curW,
+          origSize: l.size,
+          scale
+        };
+      };
+      wrap.appendChild(h);
+    });
+
+    wrap.onmousedown = e => {
+      if (textToolActive) {
+        e.stopPropagation();
+        setTextTool(false);
+        activeId = l.id;
+        editingId = l.id;
+        syncUI();
+        overlay.querySelectorAll('.text-wrap').forEach(w => {
+          const isMe = Number(w.dataset.id) === l.id;
+          w.classList.toggle('active', isMe);
+          w.classList.toggle('editing', isMe);
+          const tc = w.querySelector('.text-content');
+          if (tc) tc.contentEditable = isMe ? 'true' : 'false';
+        });
+        txtEl.focus();
+        return;
+      }
+      if (editingId === l.id) { e.stopPropagation(); return; }
+      e.stopPropagation();
+      const wasEditing = editingId !== null;
+      editingId = null;
+      hideInlineBar();
+      const changedActive = activeId !== l.id;
+      activeId = l.id;
+      const rect = frameEl.getBoundingClientRect();
+      const scale = rect.width / W;
+      dragState = { id: l.id, startX: e.clientX, startY: e.clientY, origX: l.x, origY: l.y, scale };
+      if (wasEditing || changedActive) {
+        overlay.querySelectorAll('.text-wrap').forEach(w => {
+          const isMe = Number(w.dataset.id) === l.id;
+          w.classList.toggle('active', isMe);
+          w.classList.remove('editing');
+          const tc = w.querySelector('.text-content');
+          if (tc) tc.contentEditable = 'false';
+        });
+        syncUI();
+      }
+    };
+
+    wrap.ondblclick = e => {
+      e.stopPropagation();
+      if (editingId === l.id) return;
+      activeId = l.id;
+      editingId = l.id;
+      syncUI();
+      overlay.querySelectorAll('.text-wrap').forEach(w => {
+        const isMe = Number(w.dataset.id) === l.id;
+        w.classList.toggle('active', isMe);
+        w.classList.toggle('editing', isMe);
+        const tc = w.querySelector('.text-content');
+        if (tc) tc.contentEditable = isMe ? 'true' : 'false';
+      });
+      txtEl.focus();
+      showInlineBar(l);
+    };
+
+    txtEl.oninput = () => {
+      l.html = txtEl.innerHTML;
+      $('txtInput').value = plainTextFromHtml(l.html);
+      renderLayersList();
+    };
+
+    txtEl.onmouseup = txtEl.onkeyup = () => saveSelectionIfInside(txtEl);
+    overlay.appendChild(wrap);
+  });
+}
+
+function saveSelectionIfInside(el) {
+  const sel = window.getSelection();
+  if (sel && sel.rangeCount > 0 && el.contains(sel.anchorNode)) {
+    savedRange = sel.getRangeAt(0).cloneRange();
+  }
+}
+
+function showInlineBar() {}
+function hideInlineBar() {}
+
+$('cleanPreviewBtn').addEventListener('click', () => {
+  const on = frameEl.classList.toggle('clean-preview');
+  $('cleanPreviewBtn').classList.toggle('active', on);
+  if (on) { editingId = null; hideInlineBar(); renderOverlay(); }
+});
+$('checkerBtn').addEventListener('click', () => {
+  const on = frameEl.classList.toggle('checker-bg');
+  $('checkerBtn').classList.toggle('active', on);
+});
+
+document.addEventListener('selectionchange', () => {
+  if (editingId === null) return;
+  const txtEl = overlay.querySelector(`[data-id="${editingId}"] .text-content`);
+  if (txtEl) saveSelectionIfInside(txtEl);
+});
+
+function applyColorToSelectionOrLayer(color) {
+  const a = getActive();
+  if (!a) return;
+  const txtEl = overlay.querySelector(`[data-id="${a.id}"] .text-content`);
+  if (editingId === a.id && savedRange && !savedRange.collapsed && txtEl && txtEl.contains(savedRange.commonAncestorContainer)) {
+    a.useGrad = false;
+    $('useGrad').checked = false;
+    $('gradEditor').style.display = 'none';
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(savedRange);
+    const span = document.createElement('span');
+    span.style.color = color;
+    const frag = savedRange.extractContents();
+    frag.querySelectorAll('span[style]').forEach(s => { s.style.color = color; });
+    span.appendChild(frag);
+    savedRange.insertNode(span);
+    const newRange = document.createRange();
+    newRange.selectNodeContents(span);
+    sel.removeAllRanges();
+    sel.addRange(newRange);
+    savedRange = newRange.cloneRange();
+    a.html = txtEl.innerHTML;
+    txtEl.style.webkitTextFillColor = 'unset';
+    txtEl.style.backgroundImage = 'none';
+  } else {
+    a.col1 = color;
+    a.useGrad = false;
+    a.html = escapeHtml(plainTextFromHtml(a.html));
+    syncUI();
+    renderOverlay();
+  }
+  scheduleHistory();
+}
+
+window.addEventListener('mousemove', e => {
+  if (dragState) {
+    const l = layers.find(x => x.id === dragState.id);
+    if (!l) return;
+    if (dragState.mode === 'width') {
+      const dx = (e.clientX - dragState.startX) / dragState.scale * dragState.side;
+      l.boxW = Math.round(Math.max(140, Math.min(1040, dragState.origW + dx * 2)));
+      const wrap = overlay.querySelector(`[data-id="${l.id}"]`);
+      if (wrap) { wrap.style.width = l.boxW + 'px'; wrap.classList.add('fixed-w'); }
+    } else if (dragState.mode === 'scale') {
+      const dx = (e.clientX - dragState.startX) / dragState.scale * dragState.side;
+      const ratio = Math.max(0.35, (dragState.origW + dx * 2) / dragState.origW);
+      l.size = Math.round(Math.max(20, Math.min(180, dragState.origSize * ratio)));
+      $('sizeRange').value = l.size; setVal('sizeVal', l.size);
+      const txtEl = overlay.querySelector(`[data-id="${l.id}"] .text-content`);
+      if (txtEl) txtEl.style.fontSize = l.size + 'px';
+      renderLayersList();
+    } else {
+      let nx = dragState.origX + (e.clientX - dragState.startX) / dragState.scale;
+      let ny = dragState.origY + (e.clientY - dragState.startY) / dragState.scale;
+      const sx = Math.abs(nx - W/2) < 18; if (sx) nx = W/2;
+      const sy = Math.abs(ny - H/2) < 18; if (sy) ny = H/2;
+      $('snapV').classList.toggle('show', sx);
+      $('snapH').classList.toggle('show', sy);
+      l.x = nx; l.y = ny;
+      const wrap = overlay.querySelector(`[data-id="${l.id}"]`);
+      if (wrap) { wrap.style.left = nx + 'px'; wrap.style.top = ny + 'px'; }
+    }
+  }
+  if (stopDrag) {
+    const a = getActive(); if (!a) return;
+    const st = a.gradStops.find(s => s.id === stopDrag.stopId);
+    if (!st) return;
+    const rect = $('gradBar').getBoundingClientRect();
+    const pct = Math.round(Math.min(100, Math.max(0, ((e.clientX - rect.left) / rect.width) * 100)));
+    st.pos = pct;
+    $('stopPos').value = pct; setVal('stopPosVal', pct);
+    renderGradBar();
+    renderOverlay();
+  }
+});
+
+window.addEventListener('mouseup', () => {
+  if (dragState) {
+    dragState = null;
+    $('snapV').classList.remove('show');
+    $('snapH').classList.remove('show');
+    pushHistory();
+  }
+  stopDrag = null;
+});
+
+// ================= MOBILE TOUCH SUPPORT (DRAG, RESIZE, DOUBLE-TAP, TEXT TOOL) =================
+let lastTapTime = 0;
+let lastTapLayerId = null;
+
+overlay.addEventListener('touchstart', e => {
+  if (e.touches.length !== 1) return;
+  const touch = e.touches[0];
+  const handle = e.target.closest('.resize-handle');
+  const wrap = e.target.closest('.text-wrap');
+
+  if (textToolActive) {
+    e.preventDefault();
+    const rect = frameEl.getBoundingClientRect();
+    const scale = rect.width / W;
+    const cx = Math.max(80, Math.min(W - 80, (touch.clientX - rect.left) / scale));
+    const cy = Math.max(80, Math.min(H - 80, (touch.clientY - rect.top) / scale));
+    createTextAt(cx, cy);
+    return;
+  }
+
+  if (handle && wrap) {
+    e.preventDefault();
+    const lid = Number(wrap.dataset.id);
+    const l = layers.find(x => x.id === lid);
+    if (!l) return;
+    const cls = ['rh-l', 'rh-r', 'rh-bl', 'rh-br'].find(c => handle.classList.contains(c)) || 'rh-br';
+    const rect = frameEl.getBoundingClientRect();
+    const scale = rect.width / W;
+    const curW = wrap.getBoundingClientRect().width / scale;
+    dragState = {
+      mode: cls.length === 4 ? 'width' : 'scale',
+      side: cls.endsWith('l') ? -1 : 1,
+      id: l.id, startX: touch.clientX, startY: touch.clientY,
+      origW: curW, origSize: l.size, scale
+    };
+    return;
+  }
+
+  if (wrap) {
+    const lid = Number(wrap.dataset.id);
+    const l = layers.find(x => x.id === lid);
+    if (!l) return;
+    if (editingId === lid) return;
+
+    const now = Date.now();
+    if (lastTapLayerId === lid && (now - lastTapTime) < 340) {
+      e.preventDefault();
+      lastTapTime = 0;
+      activeId = lid;
+      editingId = lid;
+      syncUI();
+      overlay.querySelectorAll('.text-wrap').forEach(w => {
+        const isMe = Number(w.dataset.id) === lid;
+        w.classList.toggle('active', isMe);
+        w.classList.toggle('editing', isMe);
+        const tc = w.querySelector('.text-content');
+        if (tc) tc.contentEditable = isMe ? 'true' : 'false';
+      });
+      const tc = wrap.querySelector('.text-content');
+      if (tc) tc.focus();
+      return;
+    }
+    lastTapTime = now;
+    lastTapLayerId = lid;
+
+    e.preventDefault();
+    editingId = null;
+    activeId = lid;
+    const rect = frameEl.getBoundingClientRect();
+    const scale = rect.width / W;
+    dragState = { id: lid, startX: touch.clientX, startY: touch.clientY, origX: l.x, origY: l.y, scale };
+    overlay.querySelectorAll('.text-wrap').forEach(w => {
+      const isMe = Number(w.dataset.id) === lid;
+      w.classList.toggle('active', isMe);
+      w.classList.remove('editing');
+      const tc = w.querySelector('.text-content');
+      if (tc) tc.contentEditable = 'false';
+    });
+    syncUI();
+  }
+}, { passive: false });
+
+$('gradBar').addEventListener('touchstart', e => {
+  if (e.touches.length !== 1) return;
+  const touch = e.touches[0];
+  const a = getActive(); if (!a) return;
+  const stopEl = e.target.closest('.grad-stop');
+  if (stopEl) {
+    e.preventDefault();
+    const handles = Array.from($('gradBar').querySelectorAll('.grad-stop'));
+    const idx = handles.indexOf(stopEl);
+    if (idx >= 0 && a.gradStops[idx]) {
+      activeStopId = a.gradStops[idx].id;
+      stopDrag = { stopId: activeStopId };
+      $('stopColor').value = a.gradStops[idx].color;
+      $('stopPos').value = a.gradStops[idx].pos; setVal('stopPosVal', a.gradStops[idx].pos);
+      renderGradBar();
+    }
+  }
+}, { passive: false });
+
+window.addEventListener('touchmove', e => {
+  if (!dragState && !stopDrag) return;
+  if (e.touches.length !== 1) return;
+  e.preventDefault();
+  const touch = e.touches[0];
+  if (dragState) {
+    const l = layers.find(x => x.id === dragState.id);
+    if (!l) return;
+    if (dragState.mode === 'width') {
+      const dx = (touch.clientX - dragState.startX) / dragState.scale * dragState.side;
+      l.boxW = Math.round(Math.max(140, Math.min(1040, dragState.origW + dx * 2)));
+      const wrap = overlay.querySelector(`[data-id="${l.id}"]`);
+      if (wrap) { wrap.style.width = l.boxW + 'px'; wrap.classList.add('fixed-w'); }
+    } else if (dragState.mode === 'scale') {
+      const dx = (touch.clientX - dragState.startX) / dragState.scale * dragState.side;
+      const ratio = Math.max(0.35, (dragState.origW + dx * 2) / dragState.origW);
+      l.size = Math.round(Math.max(20, Math.min(180, dragState.origSize * ratio)));
+      $('sizeRange').value = l.size; setVal('sizeVal', l.size);
+      const txtEl = overlay.querySelector(`[data-id="${l.id}"] .text-content`);
+      if (txtEl) txtEl.style.fontSize = l.size + 'px';
+      renderLayersList();
+    } else {
+      let nx = dragState.origX + (touch.clientX - dragState.startX) / dragState.scale;
+      let ny = dragState.origY + (touch.clientY - dragState.startY) / dragState.scale;
+      const sx = Math.abs(nx - W/2) < 18; if (sx) nx = W/2;
+      const sy = Math.abs(ny - H/2) < 18; if (sy) ny = H/2;
+      $('snapV').classList.toggle('show', sx);
+      $('snapH').classList.toggle('show', sy);
+      l.x = nx; l.y = ny;
+      const wrap = overlay.querySelector(`[data-id="${l.id}"]`);
+      if (wrap) { wrap.style.left = nx + 'px'; wrap.style.top = ny + 'px'; }
+    }
+  }
+  if (stopDrag) {
+    const a = getActive(); if (!a) return;
+    const st = a.gradStops.find(s => s.id === stopDrag.stopId);
+    if (!st) return;
+    const rect = $('gradBar').getBoundingClientRect();
+    const pct = Math.round(Math.min(100, Math.max(0, ((touch.clientX - rect.left) / rect.width) * 100)));
+    st.pos = pct;
+    $('stopPos').value = pct; setVal('stopPosVal', pct);
+    renderGradBar(); renderOverlay();
+  }
+}, { passive: false });
+
+window.addEventListener('touchend', () => {
+  if (dragState) {
+    dragState = null;
+    $('snapV').classList.remove('show');
+    $('snapH').classList.remove('show');
+    pushHistory();
+  }
+  stopDrag = null;
+});
+
+let textToolActive = false;
+const textToolBtn = $('textToolBtn');
+
+function setTextTool(on) {
+  textToolActive = on;
+  frameEl.classList.toggle('text-tool-mode', on);
+  if (textToolBtn) textToolBtn.classList.toggle('active', on);
+}
+
+if (textToolBtn) {
+  textToolBtn.addEventListener('click', () => {
+    setTextTool(!textToolActive);
+    if (textToolActive) showToast('ابزار متن فعال شد — روی هر قسمت صفحه کلیک کنید و بنویسید');
+  });
+}
+
+function createTextAt(cx, cy) {
+  const id = Date.now();
+  const newLayer = {
+    id, visible: true, html: '', x: Math.round(cx), y: Math.round(cy), boxW: null,
+    font: fonts[0].family, weight: '800', size: 72, lineHeight: 1.32, rot: 0, align: 'center',
+    textOpacity: 100, col1: '#ffffff', useGrad: false, gradAngle: 135,
+    gradStops: [{ id: 1, pos: 0, color: '#ffffff' }, { id: 2, pos: 100, color: '#00f59b' }],
+    strokeW: 5, strokeCol: '#050a07', shadowBlur: 18, shadowCol: '#000000',
+    depth3d: 0, depth3dCol: '#047857',
+    useBox: false, boxCol: '#111f17', boxOpacity: 85, boxRadius: 24, boxPadX: 34, boxPadY: 18,
+    boxBorderW: 2, boxBorderCol: '#00f59b', boxBorderOpacity: 100
+  };
+  layers.push(newLayer);
+  activeId = id;
+  editingId = id;
+  setTextTool(false);
+  syncUI();
+  renderOverlay();
+  pushHistory();
+  setTimeout(() => {
+    const txtEl = overlay.querySelector(`[data-id="${id}"] .text-content`);
+    if (txtEl) txtEl.focus();
+  }, 15);
+}
+
+frameEl.addEventListener('mousedown', e => {
+  if (textToolActive) {
+    e.preventDefault();
+    const rect = frameEl.getBoundingClientRect();
+    const scale = rect.width / W;
+    const cx = Math.max(80, Math.min(W - 80, (e.clientX - rect.left) / scale));
+    const cy = Math.max(80, Math.min(H - 80, (e.clientY - rect.top) / scale));
+    createTextAt(cx, cy);
+    return;
+  }
+  if (editingId !== null) {
+    editingId = null; savedRange = null; hideInlineBar(); renderOverlay();
+  }
+});
+
+function renderGradBar() {
+  const a = getActive(); if (!a) return;
+  const bar = $('gradBar');
+  bar.style.background = gradCss(a, 90);
+  bar.querySelectorAll('.grad-stop').forEach(el => el.remove());
+  a.gradStops.forEach(st => {
+    const handle = document.createElement('div');
+    handle.className = 'grad-stop' + (st.id === activeStopId ? ' active' : '');
+    handle.style.left = st.pos + '%';
+    handle.style.background = st.color;
+    handle.onmousedown = e => {
+      e.stopPropagation();
+      activeStopId = st.id;
+      stopDrag = { stopId: st.id };
+      $('stopColor').value = st.color;
+      $('stopPos').value = st.pos; setVal('stopPosVal', st.pos);
+      renderGradBar();
+    };
+    bar.appendChild(handle);
+  });
+}
+
+$('gradBar').addEventListener('mousedown', e => {
+  if (e.target !== $('gradBar')) return;
+  const a = getActive(); if (!a) return;
+  const rect = $('gradBar').getBoundingClientRect();
+  const pct = Math.round(Math.min(100, Math.max(0, ((e.clientX - rect.left) / rect.width) * 100)));
+  const id = Date.now();
+  a.gradStops.push({ id, pos: pct, color: $('stopColor').value });
+  activeStopId = id;
+  $('stopPos').value = pct; setVal('stopPosVal', pct);
+  renderGradBar(); renderOverlay(); pushHistory();
+});
+
+$('stopColor').addEventListener('input', e => {
+  const a = getActive();
+  const st = a.gradStops.find(s => s.id === activeStopId);
+  if (st) { st.color = e.target.value; renderGradBar(); renderOverlay(); scheduleHistory(); }
+});
+bindSliderAndNum('stopPos', 'stopPosVal', v => {
+  const a = getActive();
+  const st = a.gradStops.find(s => s.id === activeStopId);
+  if (st) { st.pos = v; renderGradBar(); renderOverlay(); }
+});
+bindSliderAndNum('gradAngle', 'gradAngleVal', v => { const a = getActive(); a.gradAngle = v; renderOverlay(); });
+$('addStopBtn').addEventListener('click', () => {
+  const a = getActive();
+  const id = Date.now();
+  a.gradStops.push({ id, pos: 50, color: '#10b981' });
+  activeStopId = id;
+  syncUI(); renderOverlay(); pushHistory();
+});
+$('delStopBtn').addEventListener('click', () => {
+  const a = getActive();
+  if (a.gradStops.length <= 2) { showToast('گرادیانت حداقل ۲ استاپ نیاز دارد', true); return; }
+  a.gradStops = a.gradStops.filter(s => s.id !== activeStopId);
+  activeStopId = a.gradStops[0].id;
+  syncUI(); renderOverlay(); pushHistory();
+});
+
+GRAD_PRESETS.forEach(stops => {
+  const chip = document.createElement('div');
+  chip.className = 'grad-chip';
+  chip.style.background = `linear-gradient(135deg, ${stops.map(s => `${s.color} ${s.pos}%`).join(', ')})`;
+  chip.addEventListener('click', () => {
+    const a = getActive(); if (!a) return;
+    a.useGrad = true;
+    a.gradStops = stops.map((s, idx) => ({ id: Date.now() + idx, pos: s.pos, color: s.color }));
+    activeStopId = a.gradStops[0].id;
+    syncUI(); renderOverlay(); pushHistory();
+  });
+  $('gradPresets').appendChild(chip);
+});
+
+function applyStylePreset(preset) {
+  const a = getActive(); if (!a) return;
+  const p = JSON.parse(JSON.stringify(preset.apply));
+  Object.assign(a, p, {
+    useFill: true,
+    useStroke: (p.strokeW || 0) > 0,
+    strokeOp: 100,
+    useShadow: (p.shadowBlur || 0) > 0,
+    shadowOp: 100,
+    useDepth3d: (p.depth3d || 0) > 0,
+    depth3dOp: 100
+  });
+  if (a.gradStops && a.gradStops.length) activeStopId = a.gradStops[0].id;
+  syncUI(); renderOverlay(); pushHistory();
+  showToast(`استایل «${preset.name}» اعمال شد`);
+}
+
+STYLE_PRESETS.forEach(preset => {
+  const btn = document.createElement('button');
+  btn.className = 'preset-card';
+  btn.type = 'button';
+  btn.innerHTML = `<span class="preset-preview" style="${preset.sampleStyle}">${preset.sample}</span><span class="preset-name">${preset.name}</span>`;
+  btn.addEventListener('click', () => applyStylePreset(preset));
+  $('stylePresetsGrid').appendChild(btn);
+});
+
+function refreshFontSelect() {
+  const sel = $('fontSelect');
+  sel.innerHTML = '';
+  fonts.forEach(f => {
+    const opt = document.createElement('option');
+    opt.value = f.family;
+    opt.textContent = f.name;
+    sel.appendChild(opt);
+  });
+  const a = getActive();
+  if (a) sel.value = a.font;
+}
+
+async function loadSavedFonts() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('storystudio_fonts') || '[]');
+    for (const item of saved) {
+      const ff = new FontFace(item.family, `url(${item.dataUrl})`);
+      await ff.load();
+      document.fonts.add(ff);
+      if (!fonts.some(f => f.family === item.family)) fonts.push({ name: item.name, family: item.family });
+    }
+  } catch (e) {}
+  refreshFontSelect();
+  renderOverlay();
+}
+
+function addFontFile(file) {
+  const reader = new FileReader();
+  reader.onload = async () => {
+    const dataUrl = reader.result;
+    const baseName = file.name.replace(/\.[^.]+$/, '');
+    const family = 'Custom_' + baseName.replace(/[^a-zA-Z0-9_-]/g, '_') + '_' + Date.now();
+    try {
+      const ff = new FontFace(family, `url(${dataUrl})`);
+      await ff.load();
+      document.fonts.add(ff);
+      fonts.push({ name: baseName, family });
+      try {
+        const saved = JSON.parse(localStorage.getItem('storystudio_fonts') || '[]');
+        saved.push({ name: baseName, family, dataUrl });
+        localStorage.setItem('storystudio_fonts', JSON.stringify(saved));
+      } catch (e) {}
+      const a = getActive();
+      if (a) a.font = family;
+      refreshFontSelect(); syncUI(); renderOverlay(); pushHistory();
+      showToast(`فونت «${baseName}» اضافه شد`);
+    } catch (err) {
+      showToast('خطا در بارگذاری فونت: ' + file.name, true);
+    }
+  };
+  reader.readAsDataURL(file);
+}
+
+function loadBgFile(file) {
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      bgImage = img;
+      frameEl.classList.remove('checker-bg');
+      $('checkerBtn').classList.remove('active');
+      renderBg();
+      showToast('عکس پس‌زمینه بارگذاری شد');
+    };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function setVal(id, v) {
+  const el = $(id);
+  if (!el) return;
+  if (el.tagName === 'INPUT') el.value = v;
+  else el.textContent = v;
+}
+
+function bindSliderAndNum(rangeId, numId, onUpdate, commit = true) {
+  const r = $(rangeId);
+  const n = $(numId);
+  if (!r || !n) return;
+  const apply = (raw) => {
+    let v = Number(raw);
+    if (Number.isNaN(v)) return;
+    const min = n.min !== '' ? Number(n.min) : Number(r.min);
+    const max = n.max !== '' ? Number(n.max) : Number(r.max);
+    v = Math.min(max, Math.max(min, v));
+    r.value = v;
+    onUpdate(v);
+    if (commit) scheduleHistory();
+  };
+  r.addEventListener('input', e => { const v = Number(e.target.value); n.value = v; onUpdate(v); if (commit) scheduleHistory(); });
+  n.addEventListener('input', e => { if (e.target.value === '' || e.target.value === '-') return; apply(e.target.value); });
+  n.addEventListener('change', e => {
+    apply(e.target.value);
+    n.value = Math.min(n.max !== '' ? Number(n.max) : Number(r.max), Math.max(n.min !== '' ? Number(n.min) : Number(r.min), Number(e.target.value) || 0));
+  });
+}
+
+function syncUI() {
+  renderLayersList();
+  const a = getActive();
+  if (!a) return;
+  $('txtInput').value = plainTextFromHtml(a.html);
+  $('fontSelect').value = a.font;
+  $('weightSelect').value = a.weight || '800';
+  $('sizeRange').value = a.size; setVal('sizeVal', a.size); if ($('mSizeLabel')) $('mSizeLabel').textContent = Math.round(a.size) + ' px';
+  $('lhRange').value = a.lineHeight; setVal('lhVal', a.lineHeight);
+  $('rotRange').value = a.rot; setVal('rotVal', a.rot);
+  $('textOpRange').value = a.textOpacity; setVal('textOpVal', a.textOpacity);
+  document.querySelectorAll('[data-align]').forEach(b => b.classList.toggle('active', b.dataset.align === a.align));
+
+  $('col1').value = a.col1;
+  $('useGrad').checked = a.useGrad;
+  $('gradEditor').style.display = a.useGrad ? 'flex' : 'none';
+  $('gradAngle').value = a.gradAngle; setVal('gradAngleVal', a.gradAngle);
+  if (!a.gradStops.some(s => s.id === activeStopId)) activeStopId = a.gradStops[0].id;
+  const st = a.gradStops.find(s => s.id === activeStopId);
+  if (st) { $('stopColor').value = st.color; $('stopPos').value = st.pos; setVal('stopPosVal', st.pos); }
+  renderGradBar();
+
+  const fillOn = a.useFill !== undefined ? a.useFill : true;
+  const strokeOn = a.useStroke !== undefined ? a.useStroke : (a.strokeW > 0);
+  const shadowOn = a.useShadow !== undefined ? a.useShadow : (a.shadowBlur > 0);
+  const depthOn = a.useDepth3d !== undefined ? a.useDepth3d : ((a.depth3d || 0) > 0);
+
+  $('useFill').checked = fillOn;
+  $('useStroke').checked = strokeOn;
+  $('strokeBody').classList.toggle('off', !strokeOn);
+  $('strokeW').value = a.strokeW; setVal('strokeVal', a.strokeW);
+  $('strokeCol').value = a.strokeCol;
+  const stOp = a.strokeOp !== undefined ? a.strokeOp : 100;
+  $('strokeOp').value = stOp; setVal('strokeOpVal', stOp);
+
+  $('useShadow').checked = shadowOn;
+  $('shadowBody').classList.toggle('off', !shadowOn);
+  $('shadowBlur').value = a.shadowBlur; setVal('shadowVal', a.shadowBlur);
+  $('shadowCol').value = a.shadowCol;
+  const shOp = a.shadowOp !== undefined ? a.shadowOp : 100;
+  $('shadowOp').value = shOp; setVal('shadowOpVal', shOp);
+
+  $('useDepth3d').checked = depthOn;
+  $('depth3dBody').classList.toggle('off', !depthOn);
+  $('depth3d').value = a.depth3d || 0; setVal('depth3dVal', a.depth3d || 0);
+  $('depth3dCol').value = a.depth3dCol || '#047857';
+  const dOp = a.depth3dOp !== undefined ? a.depth3dOp : 100;
+  $('depth3dOp').value = dOp; setVal('depth3dOpVal', dOp);
+
+  const bfOn = a.useBoxFill !== undefined ? a.useBoxFill : true;
+  const bbOn = a.useBoxBorder !== undefined ? a.useBoxBorder : (a.boxBorderW > 0);
+  const bSize = a.boxSize !== undefined ? a.boxSize : 100;
+  $('useBox').checked = a.useBox;
+  $('boxMainBody').classList.toggle('off', !a.useBox);
+  $('useBoxFill').checked = bfOn;
+  $('boxFillBody').classList.toggle('off', !bfOn);
+  $('useBoxBorder').checked = bbOn;
+  $('boxBorderBody').classList.toggle('off', !bbOn);
+  $('boxCol').value = a.boxCol;
+  $('boxOp').value = a.boxOpacity; setVal('boxOpVal', a.boxOpacity);
+  $('boxSize').value = bSize; setVal('boxSizeVal', bSize);
+  $('boxRad').value = a.boxRadius; setVal('boxRadVal', a.boxRadius);
+  $('boxPadX').value = a.boxPadX; setVal('boxPadXVal', a.boxPadX);
+  $('boxPadY').value = a.boxPadY; setVal('boxPadYVal', a.boxPadY);
+  $('boxBW').value = a.boxBorderW; setVal('boxBWVal', a.boxBorderW);
+  $('boxBCol').value = a.boxBorderCol;
+  $('boxBOp').value = a.boxBorderOpacity; setVal('boxBOpVal', a.boxBorderOpacity);
+}
+
+const EYE_ON = '<svg class="icon" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+const EYE_OFF = '<svg class="icon" viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+
+function renderLayersList() {
+  const list = $('layersList');
+  list.innerHTML = '';
+  $('layerCount').textContent = layers.length + ' لایه';
+  layers.forEach((l, idx) => {
+    const div = document.createElement('div');
+    div.className = 'layer-item' + (l.id === activeId ? ' active' : '');
+    const title = plainTextFromHtml(l.html).replace(/\n/g, ' ') || 'لایه خالی';
+    div.innerHTML = `
+      <span class="layer-text">${idx + 1}. ${title}</span>
+      <div style="display:flex;align-items:center;gap:5px;">
+        <span style="color:var(--muted);font-size:10px;direction:ltr;">${l.size}px</span>
+        <button class="layer-vis ${l.visible ? '' : 'hidden-layer'}" title="نمایش/مخفی">${l.visible ? EYE_ON : EYE_OFF}</button>
+      </div>`;
+    div.querySelector('.layer-vis').addEventListener('click', e => {
+      e.stopPropagation();
+      l.visible = !l.visible;
+      renderLayersList(); renderOverlay(); pushHistory();
+    });
+    div.addEventListener('click', () => { editingId = null; hideInlineBar(); activeId = l.id; syncUI(); renderOverlay(); });
+    list.appendChild(div);
+  });
+}
+
+PALETTE.forEach(c => {
+  const s = document.createElement('div');
+  s.className = 'swatch';
+  s.style.background = c;
+  s.onmousedown = e => e.preventDefault();
+  s.onclick = () => applyColorToSelectionOrLayer(c);
+  $('colorSwatches').appendChild(s);
+});
+
+$('txtInput').addEventListener('input', e => {
+  const a = getActive(); if (!a) return;
+  editingId = null; hideInlineBar();
+  a.html = escapeHtml(e.target.value);
+  renderLayersList(); renderOverlay(); scheduleHistory();
+});
+$('fontSelect').addEventListener('change', e => { const a = getActive(); if (!a) return; a.font = e.target.value; renderOverlay(); pushHistory(); });
+$('weightSelect').addEventListener('change', e => { const a = getActive(); if (!a) return; a.weight = e.target.value; renderOverlay(); pushHistory(); });
+bindSliderAndNum('sizeRange', 'sizeVal', v => { const a = getActive(); if (!a) return; a.size = v; renderLayersList(); renderOverlay(); });
+bindSliderAndNum('lhRange', 'lhVal', v => { const a = getActive(); if (!a) return; a.lineHeight = v; renderOverlay(); });
+bindSliderAndNum('rotRange', 'rotVal', v => { const a = getActive(); if (!a) return; a.rot = v; renderOverlay(); });
+bindSliderAndNum('textOpRange', 'textOpVal', v => { const a = getActive(); if (!a) return; a.textOpacity = v; renderOverlay(); });
+document.querySelectorAll('[data-align]').forEach(b => b.addEventListener('click', () => {
+  const a = getActive(); if (!a) return;
+  a.align = b.dataset.align; syncUI(); renderOverlay(); pushHistory();
+}));
+
+$('centerXBtn').addEventListener('click', () => { const a = getActive(); if (!a) return; a.x = W / 2; renderOverlay(); pushHistory(); });
+$('centerYBtn').addEventListener('click', () => { const a = getActive(); if (!a) return; a.y = H / 2; renderOverlay(); pushHistory(); });
+$('resetWidthBtn').addEventListener('click', () => { const a = getActive(); if (!a) return; a.boxW = null; renderOverlay(); pushHistory(); });
+
+$('col1').addEventListener('mousedown', () => {
+  if (editingId !== null) {
+    const txtEl = overlay.querySelector(`[data-id="${editingId}"] .text-content`);
+    if (txtEl) saveSelectionIfInside(txtEl);
+  }
+});
+$('col1').addEventListener('input', e => applyColorToSelectionOrLayer(e.target.value));
+$('useGrad').addEventListener('change', e => {
+  const a = getActive(); if (!a) return;
+  a.useGrad = e.target.checked;
+  $('gradEditor').style.display = e.target.checked ? 'flex' : 'none';
+  renderGradBar(); renderOverlay(); pushHistory();
+});
+
+bindSliderAndNum('strokeW', 'strokeVal', v => { const a = getActive(); if (!a) return; a.strokeW = v; renderOverlay(); });
+$('strokeCol').addEventListener('input', e => { const a = getActive(); if (!a) return; a.strokeCol = e.target.value; renderOverlay(); scheduleHistory(); });
+bindSliderAndNum('shadowBlur', 'shadowVal', v => { const a = getActive(); if (!a) return; a.shadowBlur = v; renderOverlay(); });
+$('shadowCol').addEventListener('input', e => { const a = getActive(); if (!a) return; a.shadowCol = e.target.value; renderOverlay(); scheduleHistory(); });
+$('useFill').addEventListener('change', e => { const a = getActive(); if (!a) return; a.useFill = e.target.checked; renderOverlay(); pushHistory(); });
+$('useStroke').addEventListener('change', e => {
+  const a = getActive(); if (!a) return;
+  a.useStroke = e.target.checked;
+  if (a.useStroke && a.strokeW === 0) a.strokeW = 4;
+  syncUI(); renderOverlay(); pushHistory();
+});
+bindSliderAndNum('strokeOp', 'strokeOpVal', v => { const a = getActive(); if (!a) return; a.strokeOp = v; renderOverlay(); });
+
+$('useShadow').addEventListener('change', e => {
+  const a = getActive(); if (!a) return;
+  a.useShadow = e.target.checked;
+  if (a.useShadow && a.shadowBlur === 0) a.shadowBlur = 16;
+  syncUI(); renderOverlay(); pushHistory();
+});
+bindSliderAndNum('shadowOp', 'shadowOpVal', v => { const a = getActive(); if (!a) return; a.shadowOp = v; renderOverlay(); });
+
+$('useDepth3d').addEventListener('change', e => {
+  const a = getActive(); if (!a) return;
+  a.useDepth3d = e.target.checked;
+  if (a.useDepth3d && (!a.depth3d || a.depth3d === 0)) a.depth3d = 8;
+  syncUI(); renderOverlay(); pushHistory();
+});
+bindSliderAndNum('depth3d', 'depth3dVal', v => { const a = getActive(); if (!a) return; a.depth3d = v; if (v > 0) a.useDepth3d = true; renderOverlay(); });
+$('depth3dCol').addEventListener('input', e => { const a = getActive(); if (!a) return; a.depth3dCol = e.target.value; renderOverlay(); scheduleHistory(); });
+bindSliderAndNum('depth3dOp', 'depth3dOpVal', v => { const a = getActive(); if (!a) return; a.depth3dOp = v; renderOverlay(); });
+
+$('useBox').addEventListener('change', e => { const a = getActive(); if (!a) return; a.useBox = e.target.checked; syncUI(); renderOverlay(); pushHistory(); });
+$('useBoxFill').addEventListener('change', e => { const a = getActive(); if (!a) return; a.useBoxFill = e.target.checked; syncUI(); renderOverlay(); pushHistory(); });
+$('useBoxBorder').addEventListener('change', e => {
+  const a = getActive(); if (!a) return;
+  a.useBoxBorder = e.target.checked;
+  if (a.useBoxBorder && a.boxBorderW === 0) a.boxBorderW = 2;
+  syncUI(); renderOverlay(); pushHistory();
+});
+bindSliderAndNum('boxSize', 'boxSizeVal', v => { const a = getActive(); if (!a) return; a.boxSize = v; renderOverlay(); });
+
+// Mobile quick tools bindings
+if ($('mBgFileBtn')) $('mBgFileBtn').addEventListener('click', () => $('bgFile').click());
+if ($('mFontFileBtn')) $('mFontFileBtn').addEventListener('click', () => $('fontFile').click());
+if ($('mCheckerBtn')) $('mCheckerBtn').addEventListener('click', () => $('checkerBtn').click());
+if ($('mCleanBtn')) $('mCleanBtn').addEventListener('click', () => $('cleanPreviewBtn').click());
+if ($('mExportBgBtn')) $('mExportBgBtn').addEventListener('click', () => $('exportWithBgBtn').click());
+$('boxCol').addEventListener('input', e => { const a = getActive(); if (!a) return; a.boxCol = e.target.value; renderOverlay(); scheduleHistory(); });
+bindSliderAndNum('boxOp', 'boxOpVal', v => { const a = getActive(); if (!a) return; a.boxOpacity = v; renderOverlay(); });
+bindSliderAndNum('boxRad', 'boxRadVal', v => { const a = getActive(); if (!a) return; a.boxRadius = v; renderOverlay(); });
+bindSliderAndNum('boxPadX', 'boxPadXVal', v => { const a = getActive(); if (!a) return; a.boxPadX = v; renderOverlay(); });
+bindSliderAndNum('boxPadY', 'boxPadYVal', v => { const a = getActive(); if (!a) return; a.boxPadY = v; renderOverlay(); });
+bindSliderAndNum('boxBW', 'boxBWVal', v => { const a = getActive(); if (!a) return; a.boxBorderW = v; renderOverlay(); });
+$('boxBCol').addEventListener('input', e => { const a = getActive(); if (!a) return; a.boxBorderCol = e.target.value; renderOverlay(); scheduleHistory(); });
+bindSliderAndNum('boxBOp', 'boxBOpVal', v => { const a = getActive(); if (!a) return; a.boxBorderOpacity = v; renderOverlay(); });
+
+$('bgCol1').addEventListener('input', () => renderBg());
+$('bgCol2').addEventListener('input', () => renderBg());
+bindSliderAndNum('bgScale', 'bgScaleVal', () => renderBg(), false);
+$('clearBgImgBtn').addEventListener('click', () => { bgImage = null; renderBg(); showToast('عکس پس‌زمینه حذف شد'); });
+
+$('formatSelect').addEventListener('change', e => {
+  const f = FORMATS[e.target.value];
+  W = f.w; H = f.h;
+  bgCanvas.width = W; bgCanvas.height = H;
+  frameEl.style.aspectRatio = f.ratio;
+  $('stageDimPill').textContent = f.label;
+  updateOverlayScale(); renderBg(); renderOverlay();
+});
+document.querySelectorAll('[data-grid]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const active = $(btn.dataset.grid).classList.toggle('show');
+    btn.classList.toggle('active', active);
+  });
+});
+$('clearGridsBtn').addEventListener('click', () => {
+  document.querySelectorAll('.safe-layer').forEach(el => el.classList.remove('show'));
+  document.querySelectorAll('[data-grid]').forEach(b => b.classList.remove('active'));
+});
+
+$('addTextBtn').addEventListener('click', () => {
+  const id = Date.now();
+  editingId = null; hideInlineBar();
+  layers.push({
+    id, visible: true, html: 'لایه جدید', x: W/2, y: H/2, boxW: null,
+    font: fonts[0].family, weight: '800', size: 68, lineHeight: 1.32, rot: 0, align: 'center',
+    textOpacity: 100, col1: '#ffffff', useGrad: false, gradAngle: 135,
+    gradStops: [{ id: 1, pos: 0, color: '#ffffff' }, { id: 2, pos: 100, color: '#00f59b' }],
+    strokeW: 6, strokeCol: '#050a07', shadowBlur: 18, shadowCol: '#000000',
+    depth3d: 0, depth3dCol: '#047857',
+    useBox: false, boxCol: '#111f17', boxOpacity: 85, boxRadius: 24, boxPadX: 34, boxPadY: 18,
+    boxBorderW: 2, boxBorderCol: '#00f59b', boxBorderOpacity: 100
+  });
+  activeId = id; syncUI(); renderOverlay(); pushHistory();
+});
+$('dupLayerBtn').addEventListener('click', () => {
+  const a = getActive(); if (!a) return;
+  editingId = null; hideInlineBar();
+  const copy = JSON.parse(JSON.stringify(a));
+  copy.id = Date.now(); copy.y = Math.min(H - 100, copy.y + 90);
+  layers.push(copy); activeId = copy.id; syncUI(); renderOverlay(); pushHistory();
+});
+$('delLayerBtn').addEventListener('click', () => {
+  if (!layers.length) return;
+  editingId = null; hideInlineBar();
+  layers = layers.filter(l => l.id !== activeId);
+  activeId = layers.length ? layers[0].id : null;
+  syncUI(); renderOverlay(); pushHistory();
+});
+$('moveUpBtn').addEventListener('click', () => {
+  const i = layers.findIndex(l => l.id === activeId);
+  if (i < layers.length - 1) { [layers[i], layers[i+1]] = [layers[i+1], layers[i]]; renderLayersList(); renderOverlay(); pushHistory(); }
+});
+$('moveDownBtn').addEventListener('click', () => {
+  const i = layers.findIndex(l => l.id === activeId);
+  if (i > 0) { [layers[i], layers[i-1]] = [layers[i-1], layers[i]]; renderLayersList(); renderOverlay(); pushHistory(); }
+});
+
+window.addEventListener('keydown', e => {
+  if ($('heroScreen') && !$('heroScreen').classList.contains('hidden')) return;
+  if ($('shortcutsModal').classList.contains('show')) {
+    if (e.key === 'Escape') $('shortcutsModal').classList.remove('show');
+    return;
+  }
+  const tag = (document.activeElement && document.activeElement.tagName) || '';
+  const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (document.activeElement && document.activeElement.isContentEditable);
+  const mod = e.ctrlKey || e.metaKey;
+
+  if (e.key === 'Escape' && editingId !== null) {
+    editingId = null; savedRange = null; hideInlineBar(); pushHistory(); renderOverlay();
+    return;
+  }
+  if (isTyping) return;
+
+  if (!mod && e.code === 'KeyT') { e.preventDefault(); setTextTool(!textToolActive); return; }
+  if (mod && e.shiftKey && e.code === 'KeyZ') { e.preventDefault(); redo(); }
+  else if (mod && e.code === 'KeyY') { e.preventDefault(); redo(); }
+  else if (mod && e.code === 'KeyZ') { e.preventDefault(); undo(); }
+  else if (mod && e.code === 'KeyC') {
+    const a = getActive();
+    if (a) { e.preventDefault(); copiedLayer = JSON.parse(JSON.stringify(a)); showToast('لایه کپی شد'); }
+  } else if (mod && e.code === 'KeyV') {
+    if (copiedLayer) {
+      e.preventDefault();
+      const pasted = JSON.parse(JSON.stringify(copiedLayer));
+      pasted.id = Date.now();
+      pasted.x = Math.min(W - 80, pasted.x + 40);
+      pasted.y = Math.min(H - 80, pasted.y + 40);
+      layers.push(pasted); activeId = pasted.id;
+      syncUI(); renderOverlay(); pushHistory();
+    }
+  } else if (mod && (e.code === 'KeyJ' || e.code === 'KeyD')) { e.preventDefault(); $('dupLayerBtn').click(); }
+  else if (mod && e.code === 'BracketRight') { e.preventDefault(); $('moveUpBtn').click(); }
+  else if (mod && e.code === 'BracketLeft') { e.preventDefault(); $('moveDownBtn').click(); }
+  else if (e.key === 'Backspace' || e.key === 'Delete') { e.preventDefault(); $('delLayerBtn').click(); }
+  else if (['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)) {
+    const a = getActive(); if (!a) return;
+    e.preventDefault();
+    const step = e.shiftKey ? 10 : 1;
+    if (e.key === 'ArrowUp') a.y -= step;
+    if (e.key === 'ArrowDown') a.y += step;
+    if (e.key === 'ArrowLeft') a.x -= step;
+    if (e.key === 'ArrowRight') a.x += step;
+    renderOverlay(); pushHistory();
+  }
+});
+
+$('bgFile').addEventListener('change', e => { if (e.target.files[0]) loadBgFile(e.target.files[0]); });
+$('fontFile').addEventListener('change', e => { Array.from(e.target.files).forEach(addFontFile); });
+$('dropZone').addEventListener('dragover', e => e.preventDefault());
+$('dropZone').addEventListener('drop', e => {
+  e.preventDefault();
+  Array.from(e.dataTransfer.files).forEach(f => {
+    if (f.type.startsWith('image/')) loadBgFile(f);
+    else if (/\.(ttf|otf|woff2?)$/i.test(f.name)) addFontFile(f);
+  });
+});
+
+// PNG Export Engine (including 3D extrude depth!)
+function parseRunsPerLine(html, defaultCol) {
+  const root = document.createElement('div');
+  root.innerHTML = html;
+  const lines = [[]];
+  function walk(node, col) {
+    if (node.nodeType === 3) {
+      const parts = node.nodeValue.split('\n');
+      parts.forEach((p, idx) => {
+        if (idx > 0) lines.push([]);
+        if (p) lines[lines.length - 1].push({ text: p, color: col });
+      });
+    } else if (node.nodeName === 'BR') {
+      lines.push([]);
+    } else if (node.nodeName === 'DIV' || node.nodeName === 'P') {
+      if (lines[lines.length - 1].length > 0) lines.push([]);
+      const c = node.style && node.style.color ? node.style.color : col;
+      Array.from(node.childNodes).forEach(ch => walk(ch, c));
+    } else {
+      const c = node.style && node.style.color ? node.style.color : col;
+      Array.from(node.childNodes).forEach(ch => walk(ch, c));
+    }
+  }
+  Array.from(root.childNodes).forEach(ch => walk(ch, defaultCol));
+  return lines;
+}
+
+function exportPng(includeBg) {
+  const exp = document.createElement('canvas');
+  exp.width = W; exp.height = H;
+  const c = exp.getContext('2d');
+  c.clearRect(0, 0, W, H);
+  if (includeBg) c.drawImage(bgCanvas, 0, 0, W, H);
+
+  layers.filter(l => l.visible).forEach(l => {
+    c.save();
+    c.translate(l.x, l.y);
+    c.rotate((l.rot * Math.PI) / 180);
+    c.font = `${l.weight || '800'} ${l.size}px "${l.font}", 'Vazirmatn', Tahoma, sans-serif`;
+    c.textBaseline = 'middle';
+    c.lineJoin = 'round';
+    c.direction = 'rtl';
+
+    const lines = parseRunsPerLine(l.html, l.col1);
+    const step = l.size * l.lineHeight;
+    const totalH = (lines.length - 1) * step;
+    const lineWidths = lines.map(runs => runs.reduce((acc, r) => acc + c.measureText(r.text).width, 0));
+    const maxW = Math.max(...lineWidths, 40);
+
+    if (l.useBox) {
+      const bScale = (l.boxSize !== undefined ? l.boxSize : 100) / 100;
+      const bw = maxW + Math.round(l.boxPadX * bScale) * 2;
+      const bh = totalH + l.size + Math.round(l.boxPadY * bScale) * 2;
+      const bfOn = l.useBoxFill !== undefined ? l.useBoxFill : true;
+      const bbOn = l.useBoxBorder !== undefined ? l.useBoxBorder : (l.boxBorderW > 0);
+      c.save();
+      c.beginPath();
+      c.roundRect(-bw / 2, -bh / 2, bw, bh, l.boxRadius);
+      if (bfOn && l.boxOpacity > 0) { c.fillStyle = hexToRgba(l.boxCol, l.boxOpacity); c.fill(); }
+      if (bbOn && l.boxBorderW > 0 && l.boxBorderOpacity > 0) {
+        c.lineWidth = l.boxBorderW;
+        c.strokeStyle = hexToRgba(l.boxBorderCol, l.boxBorderOpacity);
+        c.stroke();
+      }
+      c.restore();
+    }
+
+    c.save();
+    c.globalAlpha = l.textOpacity / 100;
+
+    let gradObj = null;
+    if (l.useGrad) {
+      const rad = ((l.gradAngle - 90) * Math.PI) / 180;
+      const r = Math.max(maxW, totalH + l.size) / 2;
+      gradObj = c.createLinearGradient(-Math.cos(rad)*r, -Math.sin(rad)*r, Math.cos(rad)*r, Math.sin(rad)*r);
+      [...l.gradStops].sort((a, b) => a.pos - b.pos).forEach(st => gradObj.addColorStop(st.pos / 100, st.color));
+    }
+
+    const fillOn = l.useFill !== undefined ? l.useFill : true;
+    const strokeOn = l.useStroke !== undefined ? l.useStroke : (l.strokeW > 0);
+    const stOp = l.strokeOp !== undefined ? l.strokeOp : 100;
+    const shadowOn = l.useShadow !== undefined ? l.useShadow : (l.shadowBlur > 0);
+    const shOp = l.shadowOp !== undefined ? l.shadowOp : 100;
+    const depthOn = l.useDepth3d !== undefined ? l.useDepth3d : ((l.depth3d || 0) > 0);
+    const dOp = l.depth3dOp !== undefined ? l.depth3dOp : 100;
+    const depth = (depthOn && dOp > 0) ? (Number(l.depth3d) || 0) : 0;
+
+    if (depth > 0) {
+      c.save();
+      c.shadowColor = 'transparent';
+      c.fillStyle = hexToRgba(l.depth3dCol || '#047857', dOp);
+      c.textAlign = 'right';
+      for (let d = depth; d >= 1; d--) {
+        const dy = d * 1.6;
+        lines.forEach((runs, i) => {
+          const ly = -totalH / 2 + i * step + dy;
+          const lw = lineWidths[i];
+          let rx = l.align === 'center' ? lw / 2 : (l.align === 'right' ? maxW / 2 : -maxW / 2 + lw);
+          runs.forEach(run => {
+            const w = c.measureText(run.text).width;
+            c.fillText(run.text, rx, ly);
+            rx -= w;
+          });
+        });
+      }
+      c.restore();
+    }
+
+    if (shadowOn && l.shadowBlur > 0 && shOp > 0) {
+      c.shadowColor = hexToRgba(l.shadowCol || '#000000', shOp);
+      c.shadowBlur = l.shadowBlur;
+      c.shadowOffsetY = 4 + depth * 1.6;
+    }
+
+    lines.forEach((runs, i) => {
+      const ly = -totalH / 2 + i * step;
+      const lw = lineWidths[i];
+      let rx = l.align === 'center' ? lw / 2 : (l.align === 'right' ? maxW / 2 : -maxW / 2 + lw);
+      c.textAlign = 'right';
+      runs.forEach(run => {
+        const w = c.measureText(run.text).width;
+        if (strokeOn && l.strokeW > 0 && stOp > 0) {
+          c.strokeStyle = hexToRgba(l.strokeCol || '#000000', stOp);
+          c.lineWidth = l.strokeW;
+          c.strokeText(run.text, rx, ly);
+        }
+        if (fillOn) {
+          c.fillStyle = gradObj ? gradObj : run.color;
+          c.fillText(run.text, rx, ly);
+        }
+        rx -= w;
+      });
+    });
+    c.restore();
+    c.restore();
+  });
+
+  const link = document.createElement('a');
+  link.download = `storystudio-${includeBg ? 'full' : 'transparent'}-${W}x${H}.png`;
+  link.href = exp.toDataURL('image/png');
+  link.click();
+  showToast(includeBg ? 'خروجی PNG با پس‌زمینه دانلود شد' : 'خروجی PNG شفاف دانلود شد');
+}
+
+$('exportBtn').addEventListener('click', () => exportPng(false));
+$('exportWithBgBtn').addEventListener('click', () => exportPng(true));
+
+// ================= MULTI-STYLE READY TEMPLATES GALLERY =================
+const STORY_TEMPLATES = [
+  {
+    id: 'violet-3d',
+    name: 'سه‌بعدی بنفش',
+    cat: '3d',
+    badge: '3D',
+    bg1: '#2e1065', bg2: '#090514',
+    thumbTag: 'ویژه ریلز',
+    thumbTagStyle: 'background:#a855f7;color:#fff;',
+    thumbTitle: 'ایده تو رو بساز',
+    thumbTitleStyle: 'color:#fff;text-shadow:0 2px 0 #7e22ce,0 4px 0 #4c1d95;',
+    thumbSub: 'طراحی حرفه‌ای در چند ثانیه',
+    thumbSubStyle: 'color:#d8b4fe;',
+    layers: [
+      {
+        html: 'ویژه ریلز و استوری', rx: 0.5, ry: 0.34, font: 'Modam Medium', weight: '500', size: 34, lineHeight: 1.2, rot: 0, align: 'center',
+        col1: '#ffffff', useGrad: false, strokeW: 0, strokeCol: '#000000', shadowBlur: 18, shadowCol: '#a855f7', depth3d: 0, depth3dCol: '#6b21a8',
+        useBox: true, boxCol: '#9333ea', boxOpacity: 92, boxRadius: 99, boxPadX: 34, boxPadY: 12, boxBorderW: 2, boxBorderCol: '#e9d5ff', boxBorderOpacity: 60
+      },
+      {
+        html: 'ایده تو رو<br><span style="color:#c084fc">سه‌بعدی</span> بساز', rx: 0.5, ry: 0.49, font: 'Modam ExtraBold', weight: '800', size: 102, lineHeight: 1.22, rot: -2, align: 'center',
+        col1: '#ffffff', useGrad: false, strokeW: 5, strokeCol: '#1e0b36', shadowBlur: 28, shadowCol: '#000000', depth3d: 11, depth3dCol: '#7e22ce',
+        useBox: false, boxCol: '#1e1038', boxOpacity: 80, boxRadius: 24, boxPadX: 34, boxPadY: 18, boxBorderW: 0, boxBorderCol: '#a855f7', boxBorderOpacity: 100
+      },
+      {
+        html: 'ورق بزن و جزئیات رو ببین ←', rx: 0.5, ry: 0.64, font: 'Modam Medium', weight: '500', size: 34, lineHeight: 1.4, rot: 0, align: 'center',
+        col1: '#e9d5ff', useGrad: false, strokeW: 0, strokeCol: '#000000', shadowBlur: 10, shadowCol: '#000000', depth3d: 0, depth3dCol: '#000000',
+        useBox: true, boxCol: '#1e1038', boxOpacity: 65, boxRadius: 18, boxPadX: 28, boxPadY: 12, boxBorderW: 1, boxBorderCol: '#c084fc', boxBorderOpacity: 40
+      }
+    ]
+  },
+  {
+    id: 'cyber-neon',
+    name: 'نئون سایبرپانک',
+    cat: 'neon',
+    badge: 'نئون',
+    bg1: '#1a0b2e', bg2: '#051525',
+    thumbTag: 'CYBER DROP',
+    thumbTagStyle: 'background:transparent;color:#22d3ee;border:1px solid #22d3ee;',
+    thumbTitle: 'آینده اینجاست',
+    thumbTitleStyle: 'background:linear-gradient(135deg,#22d3ee,#f472b6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;',
+    thumbSub: 'استایل نئون دو‌رنگ',
+    thumbSubStyle: 'color:#f9a8d4;',
+    layers: [
+      {
+        html: 'CYBER STUDIO', rx: 0.5, ry: 0.35, font: 'Modam Medium', weight: '500', size: 30, lineHeight: 1.2, rot: 0, align: 'center',
+        col1: '#22d3ee', useGrad: false, strokeW: 0, strokeCol: '#000000', shadowBlur: 18, shadowCol: '#22d3ee', depth3d: 0, depth3dCol: '#000000',
+        useBox: true, boxCol: '#081b2c', boxOpacity: 70, boxRadius: 99, boxPadX: 34, boxPadY: 11, boxBorderW: 2, boxBorderCol: '#22d3ee', boxBorderOpacity: 95
+      },
+      {
+        html: 'آینده همین<br>اینجاست', rx: 0.5, ry: 0.50, font: 'Modam ExtraBold', weight: '800', size: 96, lineHeight: 1.25, rot: 0, align: 'center',
+        col1: '#ffffff', useGrad: true, gradAngle: 125,
+        gradStops: [{ id: 1, pos: 0, color: '#22d3ee' }, { id: 2, pos: 55, color: '#ffffff' }, { id: 3, pos: 100, color: '#ec4899' }],
+        strokeW: 3, strokeCol: '#090616', shadowBlur: 34, shadowCol: '#ec4899', depth3d: 0, depth3dCol: '#000000',
+        useBox: false, boxCol: '#000000', boxOpacity: 60, boxRadius: 24, boxPadX: 34, boxPadY: 18, boxBorderW: 0, boxBorderCol: '#22d3ee', boxBorderOpacity: 100
+      },
+      {
+        html: 'برای آموزش کامل کلیک کن', rx: 0.5, ry: 0.65, font: 'Modam Medium', weight: '500', size: 32, lineHeight: 1.3, rot: 0, align: 'center',
+        col1: '#fbcfe8', useGrad: false, strokeW: 0, strokeCol: '#000000', shadowBlur: 16, shadowCol: '#ec4899', depth3d: 0, depth3dCol: '#000000',
+        useBox: false, boxCol: '#000000', boxOpacity: 0, boxRadius: 16, boxPadX: 20, boxPadY: 10, boxBorderW: 0, boxBorderCol: '#ec4899', boxBorderOpacity: 0
+      }
+    ]
+  },
+  {
+    id: 'swiss-flat-red',
+    name: 'فلت سوئیسی قرمز',
+    cat: 'flat',
+    badge: 'فلت',
+    bg1: '#dc2626', bg2: '#991b1b',
+    thumbTag: 'تیتر داغ',
+    thumbTagStyle: 'background:#09090b;color:#fff;',
+    thumbTitle: 'طراحی بدون مرز',
+    thumbTitleStyle: 'color:#fff;',
+    thumbSub: 'مینیمال و پرانرژی',
+    thumbSubStyle: 'color:#fecaca;',
+    layers: [
+      {
+        html: 'نکته کلیدی امروز', rx: 0.5, ry: 0.34, font: 'Modam Medium', weight: '500', size: 34, lineHeight: 1.2, rot: 0, align: 'center',
+        col1: '#ffffff', useGrad: false, strokeW: 0, strokeCol: '#000000', shadowBlur: 0, shadowCol: '#000000', depth3d: 0, depth3dCol: '#000000',
+        useBox: true, boxCol: '#09090b', boxOpacity: 100, boxRadius: 12, boxPadX: 34, boxPadY: 14, boxBorderW: 0, boxBorderCol: '#ffffff', boxBorderOpacity: 0
+      },
+      {
+        html: 'طراحی تمیز<br>بدون شلوغی', rx: 0.5, ry: 0.50, font: 'Modam ExtraBold', weight: '800', size: 96, lineHeight: 1.24, rot: 0, align: 'center',
+        col1: '#ffffff', useGrad: false, strokeW: 0, strokeCol: '#000000', shadowBlur: 0, shadowCol: '#000000', depth3d: 0, depth3dCol: '#000000',
+        useBox: false, boxCol: '#09090b', boxOpacity: 100, boxRadius: 16, boxPadX: 34, boxPadY: 18, boxBorderW: 0, boxBorderCol: '#ffffff', boxBorderOpacity: 0
+      },
+      {
+        html: 'ذخیره کن که بعداً لازم میشه', rx: 0.5, ry: 0.65, font: 'Modam Medium', weight: '500', size: 32, lineHeight: 1.3, rot: 0, align: 'center',
+        col1: '#09090b', useGrad: false, strokeW: 0, strokeCol: '#000000', shadowBlur: 0, shadowCol: '#000000', depth3d: 0, depth3dCol: '#000000',
+        useBox: true, boxCol: '#fef2f2', boxOpacity: 100, boxRadius: 12, boxPadX: 32, boxPadY: 14, boxBorderW: 0, boxBorderCol: '#09090b', boxBorderOpacity: 0
+      }
+    ]
+  },
+  {
+    id: 'luxury-gold',
+    name: 'لاکچری طلایی',
+    cat: 'editorial',
+    badge: 'لاکچری',
+    bg1: '#1c1813', bg2: '#070605',
+    thumbTag: 'LIMITED',
+    thumbTagStyle: 'background:transparent;color:#fde047;border:1px solid #d97706;',
+    thumbTitle: 'کالکشن ویژه',
+    thumbTitleStyle: 'background:linear-gradient(135deg,#fef08a,#d97706,#fde047);-webkit-background-clip:text;-webkit-text-fill-color:transparent;',
+    thumbSub: 'تجربه‌ای متفاوت و خاص',
+    thumbSubStyle: 'color:#d6d3d1;',
+    layers: [
+      {
+        html: 'LIMITED EDITION', rx: 0.5, ry: 0.35, font: 'Modam Medium', weight: '500', size: 28, lineHeight: 1.2, rot: 0, align: 'center',
+        col1: '#fde047', useGrad: false, strokeW: 0, strokeCol: '#000000', shadowBlur: 8, shadowCol: '#000000', depth3d: 0, depth3dCol: '#000000',
+        useBox: true, boxCol: '#1c1917', boxOpacity: 75, boxRadius: 8, boxPadX: 32, boxPadY: 11, boxBorderW: 2, boxBorderCol: '#ca8a04', boxBorderOpacity: 85
+      },
+      {
+        html: 'کالکشن جدید<br>پاییز و زمستان', rx: 0.5, ry: 0.50, font: 'Modam ExtraBold', weight: '800', size: 84, lineHeight: 1.32, rot: 0, align: 'center',
+        col1: '#fde047', useGrad: true, gradAngle: 135,
+        gradStops: [{ id: 1, pos: 0, color: '#fef9c3' }, { id: 2, pos: 50, color: '#eab308' }, { id: 3, pos: 100, color: '#a16207' }],
+        strokeW: 0, strokeCol: '#000000', shadowBlur: 22, shadowCol: '#000000', depth3d: 0, depth3dCol: '#000000',
+        useBox: false, boxCol: '#000000', boxOpacity: 0, boxRadius: 16, boxPadX: 30, boxPadY: 16, boxBorderW: 0, boxBorderCol: '#eab308', boxBorderOpacity: 0
+      },
+      {
+        html: 'مشاهده جزئیات در لینک بیو', rx: 0.5, ry: 0.65, font: 'Modam Medium', weight: '500', size: 32, lineHeight: 1.4, rot: 0, align: 'center',
+        col1: '#d6d3d1', useGrad: false, strokeW: 0, strokeCol: '#000000', shadowBlur: 10, shadowCol: '#000000', depth3d: 0, depth3dCol: '#000000',
+        useBox: false, boxCol: '#000000', boxOpacity: 0, boxRadius: 16, boxPadX: 20, boxPadY: 10, boxBorderW: 0, boxBorderCol: '#eab308', boxBorderOpacity: 0
+      }
+    ]
+  },
+  {
+    id: 'sunset-3d',
+    name: 'سه‌بعدی غروب',
+    cat: '3d',
+    badge: '3D',
+    bg1: '#7c2d12', bg2: '#1a0905',
+    thumbTag: 'انگیزشی',
+    thumbTagStyle: 'background:#f97316;color:#1a0905;',
+    thumbTitle: 'شروع قدرتمند',
+    thumbTitleStyle: 'color:#fef08a;text-shadow:0 2px 0 #c2410c,0 4px 0 #7c2d12;',
+    thumbSub: 'هر روز یک قدم جلوتر',
+    thumbSubStyle: 'color:#fed7aa;',
+    layers: [
+      {
+        html: 'انرژی روزانه', rx: 0.5, ry: 0.34, font: 'Modam Medium', weight: '500', size: 34, lineHeight: 1.2, rot: -3, align: 'center',
+        col1: '#1a0905', useGrad: false, strokeW: 0, strokeCol: '#000000', shadowBlur: 0, shadowCol: '#000000', depth3d: 0, depth3dCol: '#000000',
+        useBox: true, boxCol: '#fb923c', boxOpacity: 100, boxRadius: 18, boxPadX: 32, boxPadY: 12, boxBorderW: 0, boxBorderCol: '#fff', boxBorderOpacity: 0
+      },
+      {
+        html: 'شروع قدرتمند<br>از همین امروز', rx: 0.5, ry: 0.50, font: 'Modam ExtraBold', weight: '800', size: 100, lineHeight: 1.22, rot: 0, align: 'center',
+        col1: '#fef08a', useGrad: false, strokeW: 5, strokeCol: '#290d05', shadowBlur: 26, shadowCol: '#000000', depth3d: 12, depth3dCol: '#ea580c',
+        useBox: false, boxCol: '#000000', boxOpacity: 0, boxRadius: 20, boxPadX: 30, boxPadY: 16, boxBorderW: 0, boxBorderCol: '#fb923c', boxBorderOpacity: 0
+      },
+      {
+        html: 'بفرست برای دوستت که بهش نیاز داره', rx: 0.5, ry: 0.65, font: 'Modam Medium', weight: '500', size: 32, lineHeight: 1.4, rot: 0, align: 'center',
+        col1: '#ffedd5', useGrad: false, strokeW: 0, strokeCol: '#000000', shadowBlur: 12, shadowCol: '#000000', depth3d: 0, depth3dCol: '#000000',
+        useBox: false, boxCol: '#000000', boxOpacity: 0, boxRadius: 16, boxPadX: 20, boxPadY: 10, boxBorderW: 0, boxBorderCol: '#fff', boxBorderOpacity: 0
+      }
+    ]
+  },
+  {
+    id: 'pop-cobalt-flat',
+    name: 'پاپ‌آرت آبی و زرد',
+    cat: 'flat',
+    badge: 'فلت',
+    bg1: '#1d4ed8', bg2: '#0f172a',
+    thumbTag: '۳ راز مهم',
+    thumbTagStyle: 'background:#facc15;color:#09090b;',
+    thumbTitle: 'رشد سریع پیج',
+    thumbTitleStyle: 'color:#fff;',
+    thumbSub: 'آموزش کوتاه و کاربردی',
+    thumbSubStyle: 'color:#bfdbfe;',
+    layers: [
+      {
+        html: 'ذخیره کن!', rx: 0.5, ry: 0.34, font: 'Modam Medium', weight: '500', size: 36, lineHeight: 1.2, rot: 4, align: 'center',
+        col1: '#09090b', useGrad: false, strokeW: 0, strokeCol: '#000000', shadowBlur: 0, shadowCol: '#000000', depth3d: 0, depth3dCol: '#000000',
+        useBox: true, boxCol: '#facc15', boxOpacity: 100, boxRadius: 16, boxPadX: 36, boxPadY: 12, boxBorderW: 0, boxBorderCol: '#000', boxBorderOpacity: 0
+      },
+      {
+        html: '۳ راز مهم برای<br><span style="color:#facc15">رشد سریع</span> پیج', rx: 0.5, ry: 0.50, font: 'Modam ExtraBold', weight: '800', size: 86, lineHeight: 1.28, rot: 0, align: 'center',
+        col1: '#ffffff', useGrad: false, strokeW: 0, strokeCol: '#000000', shadowBlur: 0, shadowCol: '#000000', depth3d: 0, depth3dCol: '#000000',
+        useBox: true, boxCol: '#0f172a', boxOpacity: 92, boxRadius: 28, boxPadX: 46, boxPadY: 28, boxBorderW: 4, boxBorderCol: '#facc15', boxBorderOpacity: 100
+      },
+      {
+        html: 'کپشن رو از دست نده', rx: 0.5, ry: 0.67, font: 'Modam Medium', weight: '500', size: 34, lineHeight: 1.3, rot: 0, align: 'center',
+        col1: '#dbeafe', useGrad: false, strokeW: 0, strokeCol: '#000000', shadowBlur: 0, shadowCol: '#000000', depth3d: 0, depth3dCol: '#000000',
+        useBox: false, boxCol: '#000000', boxOpacity: 0, boxRadius: 12, boxPadX: 20, boxPadY: 10, boxBorderW: 0, boxBorderCol: '#fff', boxBorderOpacity: 0
+      }
+    ]
+  },
+  {
+    id: 'ice-neon',
+    name: 'نئون یخی آبی',
+    cat: 'neon',
+    badge: 'نئون',
+    bg1: '#082f49', bg2: '#020617',
+    thumbTag: 'آموزش سریع',
+    thumbTagStyle: 'background:rgba(56,189,248,0.2);color:#7dd3fc;border:1px solid #38bdf8;',
+    thumbTitle: 'ترفند حرفه‌ای',
+    thumbTitleStyle: 'color:#e0f2fe;text-shadow:0 0 12px #38bdf8;',
+    thumbSub: 'در کمتر از ۱ دقیقه',
+    thumbSubStyle: 'color:#7dd3fc;',
+    layers: [
+      {
+        html: 'آموزش ۶۰ ثانیه‌ای', rx: 0.5, ry: 0.35, font: 'Modam Medium', weight: '500', size: 34, lineHeight: 1.2, rot: 0, align: 'center',
+        col1: '#7dd3fc', useGrad: false, strokeW: 0, strokeCol: '#000000', shadowBlur: 14, shadowCol: '#0ea5e9', depth3d: 0, depth3dCol: '#000000',
+        useBox: true, boxCol: '#0c4a6e', boxOpacity: 55, boxRadius: 99, boxPadX: 34, boxPadY: 12, boxBorderW: 2, boxBorderCol: '#38bdf8', boxBorderOpacity: 85
+      },
+      {
+        html: 'ترفند حرفه‌ای<br>ادیت و تدوین', rx: 0.5, ry: 0.50, font: 'Modam ExtraBold', weight: '800', size: 88, lineHeight: 1.28, rot: 0, align: 'center',
+        col1: '#ffffff', useGrad: true, gradAngle: 180,
+        gradStops: [{ id: 1, pos: 0, color: '#ffffff' }, { id: 2, pos: 100, color: '#38bdf8' }],
+        strokeW: 2, strokeCol: '#082f49', shadowBlur: 32, shadowCol: '#0ea5e9', depth3d: 0, depth3dCol: '#000000',
+        useBox: false, boxCol: '#000', boxOpacity: 0, boxRadius: 20, boxPadX: 30, boxPadY: 16, boxBorderW: 0, boxBorderCol: '#38bdf8', boxBorderOpacity: 0
+      },
+      {
+        html: 'قسمت اول — نکات نورپردازی', rx: 0.5, ry: 0.65, font: 'Modam Medium', weight: '500', size: 32, lineHeight: 1.3, rot: 0, align: 'center',
+        col1: '#bae6fd', useGrad: false, strokeW: 0, strokeCol: '#000000', shadowBlur: 12, shadowCol: '#0284c7', depth3d: 0, depth3dCol: '#000000',
+        useBox: false, boxCol: '#000', boxOpacity: 0, boxRadius: 16, boxPadX: 20, boxPadY: 10, boxBorderW: 0, boxBorderCol: '#fff', boxBorderOpacity: 0
+      }
+    ]
+  },
+  {
+    id: 'cream-editorial',
+    name: 'مینیمال کرم مجله‌ای',
+    cat: 'editorial',
+    badge: 'ادیتوریال',
+    bg1: '#f5efe6', bg2: '#e6d9c5',
+    thumbTag: 'نکته روز',
+    thumbTagStyle: 'background:#b45309;color:#fff;',
+    thumbTitle: 'سادگی یعنی زیبایی',
+    thumbTitleStyle: 'color:#1c1917;',
+    thumbSub: 'سبک مینیمال و آرامش‌بخش',
+    thumbSubStyle: 'color:#57534e;',
+    layers: [
+      {
+        html: 'یادداشت روزانه', rx: 0.5, ry: 0.35, font: 'Modam Medium', weight: '500', size: 32, lineHeight: 1.2, rot: 0, align: 'center',
+        col1: '#ffffff', useGrad: false, strokeW: 0, strokeCol: '#000000', shadowBlur: 0, shadowCol: '#000000', depth3d: 0, depth3dCol: '#000000',
+        useBox: true, boxCol: '#b45309', boxOpacity: 100, boxRadius: 99, boxPadX: 32, boxPadY: 11, boxBorderW: 0, boxBorderCol: '#fff', boxBorderOpacity: 0
+      },
+      {
+        html: 'سادگی، نهایت<br><span style="color:#b45309">زیبایی</span> است', rx: 0.5, ry: 0.50, font: 'Modam ExtraBold', weight: '800', size: 88, lineHeight: 1.32, rot: 0, align: 'center',
+        col1: '#1c1917', useGrad: false, strokeW: 0, strokeCol: '#000000', shadowBlur: 0, shadowCol: '#000000', depth3d: 0, depth3dCol: '#000000',
+        useBox: false, boxCol: '#fff', boxOpacity: 0, boxRadius: 20, boxPadX: 30, boxPadY: 16, boxBorderW: 0, boxBorderCol: '#1c1917', boxBorderOpacity: 0
+      },
+      {
+        html: 'مجموعه طراحی‌های مینیمال', rx: 0.5, ry: 0.65, font: 'Modam Medium', weight: '500', size: 32, lineHeight: 1.4, rot: 0, align: 'center',
+        col1: '#57534e', useGrad: false, strokeW: 0, strokeCol: '#000000', shadowBlur: 0, shadowCol: '#000000', depth3d: 0, depth3dCol: '#000000',
+        useBox: true, boxCol: '#ffffff', boxOpacity: 65, boxRadius: 14, boxPadX: 30, boxPadY: 12, boxBorderW: 1, boxBorderCol: '#a8a29e', boxBorderOpacity: 50
+      }
+    ]
+  }
+];
+
+let activeTplCat = 'all';
+
+function applyStoryTemplate(tpl) {
+  editingId = null;
+  hideInlineBar();
+  const baseId = Date.now();
+  layers = tpl.layers.map((spec, idx) => ({
+    id: baseId + idx,
+    visible: true,
+    html: spec.html,
+    x: Math.round(W * spec.rx),
+    y: Math.round(H * spec.ry),
+    boxW: null,
+    font: spec.font,
+    weight: spec.weight || '800',
+    size: spec.size,
+    lineHeight: spec.lineHeight,
+    rot: spec.rot || 0,
+    align: spec.align || 'center',
+    textOpacity: 100,
+    col1: spec.col1,
+    useGrad: !!spec.useGrad,
+    gradAngle: spec.gradAngle || 135,
+    gradStops: spec.gradStops ? JSON.parse(JSON.stringify(spec.gradStops)) : [
+      { id: 1, pos: 0, color: '#ffffff' },
+      { id: 2, pos: 100, color: '#00f59b' }
+    ],
+    useFill: true,
+    useStroke: (spec.strokeW || 0) > 0,
+    strokeW: spec.strokeW || 0,
+    strokeCol: spec.strokeCol || '#000000',
+    strokeOp: 100,
+    useShadow: (spec.shadowBlur || 0) > 0,
+    shadowBlur: spec.shadowBlur || 0,
+    shadowCol: spec.shadowCol || '#000000',
+    shadowOp: 100,
+    useDepth3d: (spec.depth3d || 0) > 0,
+    depth3d: spec.depth3d || 0,
+    depth3dCol: spec.depth3dCol || '#047857',
+    depth3dOp: 100,
+    useBox: !!spec.useBox,
+    useBoxFill: (spec.boxOpacity === undefined || spec.boxOpacity > 0),
+    useBoxBorder: (spec.boxBorderW || 0) > 0,
+    boxSize: 100,
+    boxCol: spec.boxCol || '#111f17',
+    boxOpacity: spec.boxOpacity !== undefined ? spec.boxOpacity : 85,
+    boxRadius: spec.boxRadius !== undefined ? spec.boxRadius : 24,
+    boxPadX: spec.boxPadX !== undefined ? spec.boxPadX : 34,
+    boxPadY: spec.boxPadY !== undefined ? spec.boxPadY : 18,
+    boxBorderW: spec.boxBorderW || 0,
+    boxBorderCol: spec.boxBorderCol || '#ffffff',
+    boxBorderOpacity: spec.boxBorderOpacity !== undefined ? spec.boxBorderOpacity : 100
+  }));
+
+  activeId = layers[1] ? layers[1].id : layers[0].id;
+  $('bgCol1').value = tpl.bg1;
+  $('bgCol2').value = tpl.bg2;
+  frameEl.classList.remove('checker-bg');
+  $('checkerBtn').classList.remove('active');
+  renderBg();
+  syncUI();
+  renderOverlay();
+  pushHistory();
+  showToast(`قالب «${tpl.name}» اعمال شد — تمام لایه‌ها قابل ویرایش‌اند`);
+}
+
+function renderTemplatesGrid() {
+  const grid = $('templatesGrid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  const list = activeTplCat === 'all' ? STORY_TEMPLATES : STORY_TEMPLATES.filter(t => t.cat === activeTplCat);
+  list.forEach(tpl => {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'tpl-card';
+    card.innerHTML = `
+      <div class="tpl-thumb" style="background:linear-gradient(160deg, ${tpl.bg1}, ${tpl.bg2});">
+        <span class="tpl-badge">${tpl.badge}</span>
+        <span class="tpl-mini-tag" style="${tpl.thumbTagStyle}">${tpl.thumbTag}</span>
+        <div class="tpl-mini-title" style="${tpl.thumbTitleStyle}">${tpl.thumbTitle}</div>
+        <div class="tpl-mini-sub" style="${tpl.thumbSubStyle}">${tpl.thumbSub}</div>
+      </div>
+      <div class="tpl-meta">
+        <span class="tpl-name">${tpl.name}</span>
+        <span class="tpl-layers-tag">${tpl.layers.length} لایه</span>
+      </div>`;
+    card.addEventListener('click', () => applyStoryTemplate(tpl));
+    grid.appendChild(card);
+  });
+}
+
+document.querySelectorAll('.tpl-filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tpl-filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeTplCat = btn.dataset.cat;
+    renderTemplatesGrid();
+  });
+});
+renderTemplatesGrid();
+
+// ================= LIVE VOICE-TO-TEXT + NEON GREEN EQUALIZER =================
+(function initVoiceTyping() {
+  const voicePod = $('voicePod');
+  const voiceBtn = $('voiceBtn');
+  const voiceLabel = $('voiceBtnLabel');
+  const voiceLang = $('voiceLang');
+  const voiceStatus = $('voiceStatus');
+  const voiceStatusText = $('voiceStatusText');
+  const voiceDemoBtn = $('voiceDemoBtn');
+  const eqCanvas = $('voiceEqCanvas');
+  if (!voiceBtn || !eqCanvas) return;
+
+  const eqCtx = eqCanvas.getContext('2d');
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  let recognition = null;
+  let isRecording = false;
+  let isDemoRunning = false;
+  let demoTimer = null;
+  let baseText = '';
+  let finalTranscript = '';
+
+  // Web Audio real-time microphone analyser
+  let audioCtx = null;
+  let analyser = null;
+  let micStream = null;
+  let freqData = null;
+
+  // Neon-Green Equalizer animation loop
+  const BAR_COUNT = 22;
+  const barLevels = new Float32Array(BAR_COUNT).fill(0.12);
+  let eqPhase = 0;
+
+  function drawEqualizer() {
+    requestAnimationFrame(drawEqualizer);
+    const w = eqCanvas.width;
+    const h = eqCanvas.height;
+    eqCtx.clearRect(0, 0, w, h);
+    eqPhase += (isRecording || isDemoRunning) ? 0.18 : 0.04;
+
+    if (analyser && freqData && isRecording) {
+      analyser.getByteFrequencyData(freqData);
+    }
+
+    const gap = 4;
+    const totalGap = gap * (BAR_COUNT + 1);
+    const barW = Math.max(4, (w - totalGap) / BAR_COUNT);
+
+    for (let i = 0; i < BAR_COUNT; i++) {
+      let target = 0.10 + 0.06 * Math.sin(eqPhase + i * 0.45);
+      if (isRecording && analyser && freqData) {
+        const bin = Math.min(freqData.length - 1, Math.floor((i / BAR_COUNT) * (freqData.length * 0.65)));
+        const norm = freqData[bin] / 255;
+        target = Math.max(0.16, norm * 0.95);
+      } else if (isRecording || isDemoRunning) {
+        const centerBoost = 1 - Math.abs((i - (BAR_COUNT - 1) / 2) / ((BAR_COUNT - 1) / 2)) * 0.45;
+        const wave = (Math.sin(eqPhase * 1.4 + i * 0.7) * 0.5 + 0.5) * (Math.cos(eqPhase * 0.9 - i * 0.35) * 0.5 + 0.5);
+        target = Math.min(0.95, 0.22 + wave * 0.78 * centerBoost);
+      }
+      barLevels[i] += (target - barLevels[i]) * 0.26;
+
+      const bh = Math.max(4, barLevels[i] * (h - 8));
+      const x = gap + i * (barW + gap);
+      const y = (h - bh) / 2;
+
+      const grad = eqCtx.createLinearGradient(0, y, 0, y + bh);
+      grad.addColorStop(0, '#7efbc8');
+      grad.addColorStop(0.5, '#00f59b');
+      grad.addColorStop(1, '#10b981');
+
+      eqCtx.save();
+      eqCtx.fillStyle = grad;
+      eqCtx.shadowColor = '#00f59b';
+      eqCtx.shadowBlur = (isRecording || isDemoRunning) ? 12 : 4;
+      eqCtx.beginPath();
+      eqCtx.roundRect(x, y, barW, bh, 3);
+      eqCtx.fill();
+      eqCtx.restore();
+    }
+  }
+  drawEqualizer();
+
+  async function startMicAnalyser() {
+    try {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
+      micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const AudioContextCls = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AudioContextCls();
+      const src = audioCtx.createMediaStreamSource(micStream);
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 64;
+      freqData = new Uint8Array(analyser.frequencyBinCount);
+      src.connect(analyser);
+    } catch (e) {
+      analyser = null;
+    }
+  }
+
+  function stopMicAnalyser() {
+    if (micStream) {
+      micStream.getTracks().forEach(t => t.stop());
+      micStream = null;
+    }
+    if (audioCtx) {
+      try { audioCtx.close(); } catch (e) {}
+      audioCtx = null;
+    }
+    analyser = null;
+    freqData = null;
+  }
+
+  function setRecordingUI(active, statusMsg = '', isErr = false) {
+    isRecording = active;
+    voicePod.classList.toggle('recording', active || isDemoRunning);
+    voiceBtn.classList.toggle('recording', active);
+    voiceLabel.textContent = active ? 'توقف ضبط صدا' : 'تایپ صوتی (ویس)';
+    voiceStatus.classList.toggle('is-error', isErr);
+    voiceStatusText.textContent = statusMsg || (active ? 'در حال شنیدن... صحبت کنید' : 'آماده شنیدن صدای شما...');
+  }
+
+  function applyVoiceText(text) {
+    const a = getActive();
+    if (!a) return;
+    editingId = null;
+    hideInlineBar();
+    const cleaned = text.trim();
+    a.html = escapeHtml(cleaned || ' ');
+    $('txtInput').value = cleaned;
+    renderLayersList();
+    renderOverlay();
+  }
+
+  function stopDemo() {
+    if (demoTimer) { clearInterval(demoTimer); demoTimer = null; }
+    isDemoRunning = false;
+    voicePod.classList.toggle('recording', isRecording);
+    voiceDemoBtn.textContent = 'تست زنده';
+  }
+
+  function runVoiceDemo() {
+    if (isDemoRunning) {
+      stopDemo();
+      setRecordingUI(false, 'تست متوقف شد');
+      pushHistory();
+      return;
+    }
+    if (isRecording) stopVoice();
+    const a = getActive();
+    if (!a) { showToast('ابتدا یک لایه متن ایجاد کنید', true); return; }
+
+    isDemoRunning = true;
+    voicePod.classList.add('recording');
+    voiceDemoBtn.textContent = 'توقف تست';
+    voiceStatus.classList.remove('is-error');
+    voiceStatusText.textContent = 'در حال شبیه‌سازی تایپ صوتی زنده...';
+
+    const sampleWords = (voiceLang.value === 'en-US')
+      ? ['Create', 'cinematic', 'stories', 'with', 'your', 'voice', 'in', 'seconds']
+      : ['با', 'صدای', 'خودت', 'استوری‌های', 'حرفه‌ای', 'و', 'خفن', 'بساز'];
+
+    let idx = 0;
+    let built = '';
+    demoTimer = setInterval(() => {
+      if (idx >= sampleWords.length) {
+        stopDemo();
+        setRecordingUI(false, 'متن با موفقیت روی استوری نوشته شد');
+        pushHistory();
+        return;
+      }
+      built += (built ? ' ' : '') + sampleWords[idx++];
+      applyVoiceText(built);
+    }, 340);
+  }
+
+  function stopVoice() {
+    stopMicAnalyser();
+    if (recognition && isRecording) {
+      try { recognition.stop(); } catch (e) {}
+    }
+    setRecordingUI(false, 'ضبط صدا متوقف شد');
+    pushHistory();
+  }
+
+  function startVoice() {
+    stopDemo();
+    if (!SpeechRec) {
+      setRecordingUI(false, 'مرورگر از تایپ صوتی پشتیبانی نمی‌کند (Chrome/Edge)', true);
+      showToast('برای میکروفون زنده فایل را در Chrome باز کنید یا «تست زنده» را بزنید', true);
+      return;
+    }
+    const a = getActive();
+    if (!a) {
+      showToast('ابتدا یک لایه متن ایجاد کنید', true);
+      return;
+    }
+    const currentPlain = plainTextFromHtml(a.html).trim();
+    const isDefaultPlaceholder = currentPlain === 'متن خودت را اینجا بنویس' || currentPlain === 'لایه جدید';
+    baseText = isDefaultPlaceholder ? '' : currentPlain;
+    finalTranscript = '';
+
+    const isMobileDevice = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+    recognition = new SpeechRec();
+    recognition.lang = voiceLang.value || 'fa-IR';
+    recognition.continuous = !isMobileDevice;
+    recognition.interimResults = true;
+    recognition.maxAlternatives = 1;
+
+    recognition.onstart = () => {
+      setRecordingUI(true, 'در حال شنیدن... صحبت کنید');
+      // Avoid exclusive mic lock conflict with SpeechRecognition on mobile devices
+      if (!isMobileDevice) startMicAnalyser();
+    };
+
+    recognition.onresult = (event) => {
+      let interim = '';
+      for (let i = event.resultIndex; i < event.results.length; i++) {
+        const chunk = event.results[i][0].transcript;
+        if (event.results[i].isFinal) {
+          finalTranscript += (finalTranscript ? ' ' : '') + chunk.trim();
+        } else {
+          interim += chunk;
+        }
+      }
+      const combined = [baseText, finalTranscript, interim.trim()].filter(Boolean).join(' ');
+      applyVoiceText(combined);
+      voiceStatusText.textContent = interim ? 'در حال نوشتن: ' + interim.trim().slice(0, 26) : 'در حال شنیدن... صحبت کنید';
+    };
+
+    recognition.onerror = (event) => {
+      stopMicAnalyser();
+      if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+        setRecordingUI(false, 'میکروفون در این پیش‌نمایش بسته است (روی Chrome/HTTPS کار می‌کند)', true);
+        showToast('میکروفون مسدود است — می‌توانید «تست زنده» را امتحان کنید', true);
+      } else if (event.error === 'no-speech') {
+        setRecordingUI(false, 'صدایی شنیده نشد، دوباره بزنید', true);
+      } else if (event.error === 'network') {
+        setRecordingUI(false, 'سرویس صوتی گوگل در دسترس نیست (فیلترشکن یا میکروفون کیبورد گوشی را بزنید)', true);
+        if ($('txtInput')) $('txtInput').focus();
+      } else {
+        setRecordingUI(false, 'تایپ صوتی متوقف شد (' + event.error + ')', true);
+      }
+    };
+
+    recognition.onend = () => {
+      stopMicAnalyser();
+      if (isRecording) {
+        setRecordingUI(false, 'تایپ صوتی انجام شد');
+        pushHistory();
+      }
+    };
+
+    try {
+      setRecordingUI(true, 'در حال اتصال به میکروفون...');
+      recognition.start();
+    } catch (e) {
+      stopMicAnalyser();
+      setRecordingUI(false, 'امکان شروع میکروفون در این محیط نبود', true);
+    }
+  }
+
+  let micPermissionConfirmed = false;
+  const micPermModal = $('micPermModal');
+  const grantMicBtn = $('grantMicBtn');
+  const cancelMicBtn = $('cancelMicBtn');
+
+  function closeMicModal() {
+    if (micPermModal) micPermModal.classList.remove('show');
+  }
+
+  if (cancelMicBtn) cancelMicBtn.addEventListener('click', closeMicModal);
+  if (micPermModal) {
+    micPermModal.addEventListener('click', e => {
+      if (e.target === micPermModal) closeMicModal();
+    });
+  }
+
+  if (grantMicBtn) {
+    grantMicBtn.addEventListener('click', async () => {
+      closeMicModal();
+      try {
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+          const testStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          testStream.getTracks().forEach(t => t.stop());
+          micPermissionConfirmed = true;
+          startVoice();
+        } else {
+          micPermissionConfirmed = true;
+          startVoice();
+        }
+      } catch (err) {
+        setRecordingUI(false, 'دسترسی میکروفون رد یا مسدود شد (در Chrome روی localhost یا HTTPS کار می‌کند)', true);
+        showToast('دسترسی میکروفون از سمت مرورگر بسته است — می‌توانید «تست زنده» را ببینید', true);
+      }
+    });
+  }
+
+  voiceBtn.addEventListener('click', () => {
+    if (isRecording) {
+      stopVoice();
+    } else if (!micPermissionConfirmed && micPermModal) {
+      micPermModal.classList.add('show');
+    } else {
+      startVoice();
+    }
+  });
+
+  voiceDemoBtn.addEventListener('click', runVoiceDemo);
+
+  voiceLang.addEventListener('change', () => {
+    if (isRecording) {
+      stopVoice();
+      setTimeout(startVoice, 180);
+    }
+  });
+})();
+
+document.fonts.ready.then(() => {
+  refreshFontSelect();
+  updateOverlayScale();
+  renderBg();
+  syncUI();
+  renderOverlay();
+  pushHistory();
+});
+loadSavedFonts();
+
+// ================= FULL 3D THREE.JS DYNAMIC HERO SCENE =================
+(function initHero3D() {
+  const canvas = document.getElementById('heroThreeCanvas');
+  const hero = document.getElementById('heroScreen');
+  const stage = document.getElementById('story3dStage');
+  const card = document.getElementById('heroCardBtn');
+  if (!canvas || !hero) return;
+
+  let mx = 0, my = 0, tx = 0, ty = 0;
+
+  hero.addEventListener('mousemove', e => {
+    const r = hero.getBoundingClientRect();
+    tx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+    ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
+    if (stage) {
+      stage.style.animation = 'none';
+      const ry = tx * 16 + 8;
+      const rx = -ty * 12 + 4;
+      stage.style.transform = `rotateY(${ry}deg) rotateX(${rx}deg)`;
+    }
+    if (card) {
+      const cr = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (((e.clientX - cr.left) / cr.width) * 100).toFixed(1) + '%');
+      card.style.setProperty('--my', (((e.clientY - cr.top) / cr.height) * 100).toFixed(1) + '%');
+    }
+  });
+  hero.addEventListener('mouseleave', () => {
+    tx = 0; ty = 0;
+    if (stage) { stage.style.transform = ''; stage.style.animation = ''; }
+  });
+
+  if (typeof THREE === 'undefined') return;
+
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0x040706, 0.055);
+
+  const camera = new THREE.PerspectiveCamera(48, 1, 0.1, 100);
+  camera.position.set(0, 0.6, 11.5);
+
+  // Studio Lighting
+  scene.add(new THREE.AmbientLight(0x10b981, 0.65));
+  const keyLight = new THREE.PointLight(0x00f59b, 2.6, 40);
+  keyLight.position.set(-5, 6, 8);
+  scene.add(keyLight);
+
+  const rimLight = new THREE.PointLight(0x34d399, 1.8, 35);
+  rimLight.position.set(7, -4, 6);
+  scene.add(rimLight);
+
+  // 1. 3D Perspective Studio Floor Grid
+  const grid = new THREE.GridHelper(46, 36, 0x00f59b, 0x0c291d);
+  grid.position.y = -4.2;
+  grid.material.opacity = 0.28;
+  grid.material.transparent = true;
+  scene.add(grid);
+
+  // 2. Orbiting Glowing 3D Rings
+  const ringGroup = new THREE.Group();
+  ringGroup.position.set(-2.2, 0.2, -1.8);
+  const torus1 = new THREE.Mesh(
+    new THREE.TorusGeometry(3.4, 0.032, 20, 120),
+    new THREE.MeshStandardMaterial({ color: 0x00f59b, emissive: 0x00f59b, emissiveIntensity: 0.75, metalness: 0.8, roughness: 0.2 })
+  );
+  torus1.rotation.set(1.1, 0.4, 0);
+  ringGroup.add(torus1);
+
+  const torus2 = new THREE.Mesh(
+    new THREE.TorusGeometry(4.4, 0.018, 16, 120),
+    new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x10b981, emissiveIntensity: 0.45, metalness: 0.7, roughness: 0.3, transparent: true, opacity: 0.65 })
+  );
+  torus2.rotation.set(-0.8, 0.6, 0.2);
+  ringGroup.add(torus2);
+  scene.add(ringGroup);
+
+  // 3. Floating Sculptural 3D Glass/Wireframe Shapes
+  const shapes = [];
+  const matSolid = new THREE.MeshStandardMaterial({
+    color: 0x0b261b, emissive: 0x043d27, emissiveIntensity: 0.55,
+    metalness: 0.85, roughness: 0.18
+  });
+  const matWire = new THREE.MeshBasicMaterial({ color: 0x00f59b, wireframe: true, transparent: true, opacity: 0.22 });
+
+  const defs = [
+    { geo: new THREE.IcosahedronGeometry(0.95, 0), pos: [-6.0, 2.5, -2.5], spd: 0.5 },
+    { geo: new THREE.OctahedronGeometry(0.7, 0),   pos: [5.4, -2.1, -1.8], spd: 0.7 },
+    { geo: new THREE.TorusKnotGeometry(0.65, 0.18, 72, 12), pos: [5.2, 2.7, -3.4], spd: 0.4 },
+    { geo: new THREE.IcosahedronGeometry(0.55, 0), pos: [-5.1, -2.4, -0.8], spd: 0.65 }
+  ];
+  defs.forEach((d, idx) => {
+    const g = new THREE.Group();
+    g.add(new THREE.Mesh(d.geo, matSolid));
+    g.add(new THREE.Mesh(d.geo, matWire));
+    g.position.set(...d.pos);
+    g.userData = { baseY: d.pos[1], spd: d.spd, phase: idx * 1.4 };
+    scene.add(g);
+    shapes.push(g);
+  });
+
+  // 4. Depth Starfield / Studio Dust Particles
+  const pCount = 260;
+  const pPos = new Float32Array(pCount * 3);
+  for (let i = 0; i < pCount; i++) {
+    pPos[i * 3] = (Math.random() - 0.5) * 28;
+    pPos[i * 3 + 1] = (Math.random() - 0.5) * 16;
+    pPos[i * 3 + 2] = (Math.random() - 0.5) * 16 - 2;
+  }
+  const pGeo = new THREE.BufferGeometry();
+  pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+  const particles = new THREE.Points(
+    pGeo,
+    new THREE.PointsMaterial({ color: 0x5efcb8, size: 0.065, transparent: true, opacity: 0.65 })
+  );
+  scene.add(particles);
+
+  function resize3D() {
+    const w = hero.clientWidth || window.innerWidth;
+    const h = hero.clientHeight || window.innerHeight;
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w, h, false);
+  }
+  resize3D();
+  window.addEventListener('resize', resize3D);
+
+  const clock = new THREE.Clock();
+  function animate() {
+    requestAnimationFrame(animate);
+    if (hero.classList.contains('hidden')) return;
+    const t = clock.getElapsedTime();
+
+    mx += (tx - mx) * 0.05;
+    my += (ty - my) * 0.05;
+
+    camera.position.x = mx * 1.15;
+    camera.position.y = 0.6 - my * 0.75;
+    camera.lookAt(0, 0, 0);
+
+    ringGroup.rotation.z = t * 0.16;
+    torus1.rotation.x = 1.1 + Math.sin(t * 0.6) * 0.18;
+    torus2.rotation.y = 0.6 + t * 0.22;
+
+    shapes.forEach(s => {
+      s.rotation.x = t * s.userData.spd * 0.6;
+      s.rotation.y = t * s.userData.spd;
+      s.position.y = s.userData.baseY + Math.sin(t * 1.2 + s.userData.phase) * 0.35;
+    });
+
+    particles.rotation.y = t * 0.03;
+    particles.rotation.x = my * 0.08;
+    grid.position.z = (t * 0.6) % 1.28;
+
+    renderer.render(scene, camera);
+  }
+  animate();
+})();
+
+// ================= MOBILE SKETCH-FAITHFUL RAIL, DRAWER & PINCH-TO-RESIZE =================
+const MOBILE_TAB_CONFIG = {
+  typo: [
+    { group: 'typo-para',  pane: 'left',  label: 'پاراگراف',    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="12" x2="9" y2="12"/><line x1="21" y1="18" x2="6" y2="18"/></svg>' },
+    { group: 'typo-char',  pane: 'left',  label: 'تنظیمات متن', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>' },
+    { group: 'typo-text',  pane: 'left',  label: 'متن و صدا',   icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>' },
+    { group: 'typo-color', pane: 'left',  label: 'رنگ متن',     icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 12l6.5 6.5"/></svg>' },
+    { group: 'typo-fx',    pane: 'left',  label: 'افکت‌ها',     icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>' }
+  ],
+  box: [
+    { group: 'box-shape',   pane: 'left', label: 'کادر و شیپ',  icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="18" height="18" rx="4"/></svg>' },
+    { group: 'box-presets', pane: 'left', label: 'استایل آماده', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z"/></svg>' }
+  ],
+  templates: [
+    { group: 'tpl-all',     pane: 'left', label: 'قالب‌ها',     icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>' }
+  ],
+  canvas: [
+    { group: 'canvas-layers', pane: 'right', label: 'لایه‌ها',     icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>' },
+    { group: 'canvas-tools',  pane: 'right', label: 'بوم و ابزار', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>' }
+  ]
+};
+
+let mobileMainTab = 'typo';
+let mobileActiveGroup = null;
+
+function closeMobileDrawer() {
+  mobileActiveGroup = null;
+  const ws = $('workspace');
+  if (ws) ws.classList.remove('m-drawer-left', 'm-drawer-right');
+  document.querySelectorAll('.m-rail-btn').forEach(b => b.classList.remove('active'));
+}
+
+function openMobileGroup(item) {
+  const ws = $('workspace');
+  if (!ws || !item) return;
+  mobileActiveGroup = item.group;
+  ws.classList.toggle('m-drawer-left', item.pane === 'left');
+  ws.classList.toggle('m-drawer-right', item.pane === 'right');
+  document.querySelectorAll('aside.left-pane .card, aside.right-pane .card').forEach(c => {
+    c.classList.toggle('m-card-active', c.dataset.mgroup === item.group);
+  });
+  if ($('mDrawerTitleLeft') && item.pane === 'left') $('mDrawerTitleLeft').textContent = item.label;
+  if ($('mDrawerTitleRight') && item.pane === 'right') $('mDrawerTitleRight').textContent = item.label;
+  document.querySelectorAll('.m-rail-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.mgroup === item.group);
+  });
+}
+
+function renderMobileRail(tabKey, autoOpenFirst) {
+  mobileMainTab = tabKey;
+  const rail = $('mobileSubRail');
+  if (!rail) return;
+  const items = MOBILE_TAB_CONFIG[tabKey] || [];
+  rail.innerHTML = '';
+  items.forEach(item => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'm-rail-btn';
+    btn.dataset.mgroup = item.group;
+    btn.innerHTML = item.icon + '<span>' + item.label + '</span>';
+    btn.addEventListener('click', () => {
+      if (mobileActiveGroup === item.group) {
+        closeMobileDrawer();
+      } else {
+        openMobileGroup(item);
+      }
+    });
+    rail.appendChild(btn);
+  });
+  document.querySelectorAll('.m-nav-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.mtab === tabKey);
+  });
+  if (autoOpenFirst && items.length) {
+    openMobileGroup(items[0]);
+  } else {
+    closeMobileDrawer();
+  }
+}
+
+document.querySelectorAll('.m-nav-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const key = btn.dataset.mtab;
+    const isSame = key === mobileMainTab;
+    renderMobileRail(key, !isSame || !mobileActiveGroup);
+  });
+});
+
+document.querySelectorAll('[data-close-drawer]').forEach(btn => {
+  btn.addEventListener('click', closeMobileDrawer);
+});
+
+// Initialize mobile rail (collapsed by default so user sees the big preview immediately)
+renderMobileRail('typo', false);
+
+// Quick Mobile A- / A+ size buttons (supports tap & press-hold)
+function adjustActiveFontSize(delta) {
+  const a = getActive(); if (!a) return;
+  a.size = Math.max(16, Math.min(320, Math.round(a.size + delta)));
+  const wrap = overlay.querySelector(`[data-id="${a.id}"]`);
+  if (wrap) applyWrapStyle(wrap, a);
+  syncUI();
+}
+let sizeHoldTimer = null;
+function bindSizeStepBtn(btnId, delta) {
+  const el = $(btnId);
+  if (!el) return;
+  const start = (e) => {
+    e.preventDefault();
+    adjustActiveFontSize(delta);
+    clearInterval(sizeHoldTimer);
+    sizeHoldTimer = setInterval(() => adjustActiveFontSize(delta), 110);
+  };
+  const stop = () => {
+    if (sizeHoldTimer) { clearInterval(sizeHoldTimer); sizeHoldTimer = null; pushHistory(); }
+  };
+  el.addEventListener('pointerdown', start);
+  el.addEventListener('pointerup', stop);
+  el.addEventListener('pointerleave', stop);
+  el.addEventListener('pointercancel', stop);
+}
+bindSizeStepBtn('mSizeMinus', -4);
+bindSizeStepBtn('mSizePlus', 4);
+
+// Two-finger Pinch-to-Resize active text layer on phone
+let pinchState = null;
+function getTouchDist(t1, t2) {
+  return Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+}
+frameEl.addEventListener('touchstart', e => {
+  if (e.touches.length === 2) {
+    const a = getActive(); if (!a) return;
+    e.preventDefault();
+    dragState = null;
+    pinchState = { id: a.id, startDist: getTouchDist(e.touches[0], e.touches[1]), origSize: a.size };
+  }
+}, { passive: false });
+
+frameEl.addEventListener('touchmove', e => {
+  if (pinchState && e.touches.length === 2) {
+    e.preventDefault();
+    const l = layers.find(x => x.id === pinchState.id);
+    if (!l || pinchState.startDist < 10) return;
+    const ratio = getTouchDist(e.touches[0], e.touches[1]) / pinchState.startDist;
+    l.size = Math.max(16, Math.min(320, Math.round(pinchState.origSize * ratio)));
+    const wrap = overlay.querySelector(`[data-id="${l.id}"]`);
+    if (wrap) applyWrapStyle(wrap, l);
+    syncUI();
+  }
+}, { passive: false });
+
+window.addEventListener('touchend', e => {
+  if (pinchState && e.touches.length < 2) {
+    pinchState = null;
+    pushHistory();
+  }
+});
+
+</script>
+
+<span id="PING_IFRAME_FORM_DETECTION" style="display: none;"></span></body></html>
